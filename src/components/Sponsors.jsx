@@ -11,7 +11,7 @@ export default function Sponsors({ onOpenSponsorModal }) {
       : sponsorsData.filter((s) => s.tier === selectedTier);
 
   return (
-    <section id="sponsors" className="py-20 sm:py-28 relative overflow-hidden bg-[#080816]">
+    <section id="sponsors" className="pt-28 sm:pt-32 pb-20 sm:pb-24 relative overflow-hidden bg-[#080816]">
       {/* Background glow lines */}
       <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-brand-magenta/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-brand-amber/10 rounded-full blur-[120px] pointer-events-none" />

@@ -27,7 +27,7 @@ export default function Gallery() {
   };
 
   return (
-    <section id="gallery" className="py-20 sm:py-28 relative overflow-hidden bg-space-900/60">
+    <section id="gallery" className="pt-28 sm:pt-32 pb-20 sm:pb-24 relative overflow-hidden bg-space-900/60">
       {/* Background ambient light */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-brand-magenta/10 rounded-full blur-[140px] pointer-events-none" />
 

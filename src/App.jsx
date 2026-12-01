@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import ExploreSection from './components/ExploreSection';
 import Team from './components/Team';
 import Sponsors from './components/Sponsors';
 import SponsorshipModal from './components/SponsorshipModal';
@@ -11,39 +13,61 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import ParticlesBackground from './components/ParticlesBackground';
 
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 export default function App() {
   const [sponsorModalOpen, setSponsorModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0b0b1a] text-slate-100 relative selection:bg-brand-amber selection:text-black">
+    <div className="min-h-screen bg-[#0b0b1a] text-slate-100 relative selection:bg-brand-amber selection:text-black flex flex-col">
+      <ScrollManager />
+
       {/* Interactive canvas starfield & neural network particles */}
       <ParticlesBackground />
 
       {/* Sticky Translucent Blur Header */}
       <Header onOpenSponsorModal={() => setSponsorModalOpen(true)} />
 
-      {/* Main Content Sections (exact required order) */}
-      <main>
-        {/* 1. HOME */}
-        <Hero onOpenSponsorModal={() => setSponsorModalOpen(true)} />
-
-        {/* 2. OUR TEAM */}
-        <Team />
-
-        {/* 3. SPONSORS & PARTNERS */}
-        <Sponsors onOpenSponsorModal={() => setSponsorModalOpen(true)} />
-
-        {/* 4. GALLERY */}
-        <Gallery />
-
-        {/* 5. PROJECTS / TECHNOLOGY HIGHLIGHTS */}
-        <Projects />
-
-        {/* 6. TESTIMONIALS & ACADEMIA */}
-        <Testimonials />
+      {/* Page Routes */}
+      <main className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero onOpenSponsorModal={() => setSponsorModalOpen(true)} />
+                <ExploreSection />
+              </>
+            }
+          />
+          <Route path="/team" element={<Team />} />
+          <Route
+            path="/sponsors"
+            element={<Sponsors onOpenSponsorModal={() => setSponsorModalOpen(true)} />}
+          />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
-      {/* 7. CONNECT WITH US (Footer) */}
+      {/* Connect With Us (Footer) */}
       <Footer onOpenSponsorModal={() => setSponsorModalOpen(true)} />
 
       {/* Floating Scroll to Top button with progress ring */}

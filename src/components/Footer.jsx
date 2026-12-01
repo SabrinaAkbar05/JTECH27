@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Heart } from 'lucide-react';
 import { FacebookIcon, TwitterXIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
 import { eventData } from '../data/event';
@@ -22,12 +23,12 @@ export default function Footer({ onOpenSponsorModal }) {
   };
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Our Team', href: '#team' },
-    { name: 'Sponsors & Partners', href: '#sponsors' },
-    { name: 'Photo Gallery', href: '#gallery' },
-    { name: 'Featured Projects', href: '#projects' },
-    { name: 'Voices & Academia', href: '#testimonials' },
+    { name: 'Home', to: '/' },
+    { name: 'Our Team', to: '/team' },
+    { name: 'Sponsors & Partners', to: '/sponsors' },
+    { name: 'Photo Gallery', to: '/gallery' },
+    { name: 'Featured Projects', to: '/projects' },
+    { name: 'Voices & Academia', to: '/testimonials' },
   ];
 
   return (
@@ -165,12 +166,12 @@ export default function Footer({ onOpenSponsorModal }) {
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     className="text-xs sm:text-sm text-slate-300 hover:text-brand-amber transition-colors flex items-center gap-1.5"
                   >
                     <span className="text-brand-teal/60">›</span> {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>

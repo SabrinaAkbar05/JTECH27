@@ -44,7 +44,7 @@ export default function Testimonials() {
   const current = testimonialsData[currentIndex];
 
   return (
-    <section id="testimonials" className="py-20 sm:py-28 relative overflow-hidden bg-space-900/50">
+    <section id="testimonials" className="pt-28 sm:pt-32 pb-20 sm:pb-24 relative overflow-hidden bg-space-900/50">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-brand-purple/10 rounded-full blur-[140px] pointer-events-none" />
 

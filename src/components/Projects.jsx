@@ -12,7 +12,7 @@ export default function Projects() {
       : projectsData.filter((p) => p.category === selectedFilter);
 
   return (
-    <section id="projects" className="py-20 sm:py-28 relative overflow-hidden bg-space-950/80">
+    <section id="projects" className="pt-28 sm:pt-32 pb-20 sm:pb-24 relative overflow-hidden bg-space-950/80">
       {/* Background glow lines */}
       <div className="absolute top-1/2 left-1/4 w-[450px] h-[450px] bg-brand-teal/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-brand-purple/15 rounded-full blur-[120px] pointer-events-none" />

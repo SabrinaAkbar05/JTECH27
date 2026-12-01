@@ -1,52 +1,42 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sparkles, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Sparkles, ExternalLink } from 'lucide-react';
 import juwSeal from '../assets/juw-seal.png';
 import jtechLogo from '../assets/jtech-logo.png';
 import { eventData } from '../data/event';
 
+const navLinks = [
+  { name: 'Home', to: '/' },
+  { name: 'Our Team', to: '/team' },
+  { name: 'Sponsors', to: '/sponsors' },
+  { name: 'Gallery', to: '/gallery' },
+  { name: 'Projects', to: '/projects' },
+  { name: 'Testimonials', to: '/testimonials' },
+  { name: 'Contact', href: '#contact' },
+];
+
 export default function Header({ onOpenSponsorModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Our Team', href: '#team' },
-    { name: 'Sponsors', href: '#sponsors' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      // Scrolled state
       setIsScrolled(window.scrollY > 20);
 
-      // Scroll progress
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
-      }
-
-      // Active section detection
-      const sections = navLinks.map(link => link.href.substring(1));
-      const scrollPos = window.scrollY + 180;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
-          break;
-        }
+      } else {
+        setScrollProgress(0);
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
 
   // Prevent background scroll when mobile drawer is open
   useEffect(() => {
@@ -56,6 +46,15 @@ export default function Header({ onOpenSponsorModal }) {
       document.body.style.overflow = 'unset';
     }
   }, [mobileMenuOpen]);
+
+  const scrollToContact = (e) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <>
@@ -75,9 +74,9 @@ export default function Header({ onOpenSponsorModal }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Left: JUW seal and JTECH logo (circular white badges matching screenshot) */}
-            <a
-              href="#home"
+            {/* Left: JUW seal and JTECH logo */}
+            <Link
+              to="/"
               className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-amber rounded-full p-0.5"
               aria-label="JTECH'27 Home"
             >
@@ -103,16 +102,29 @@ export default function Header({ onOpenSponsorModal }) {
                   JUW Karachi
                 </span>
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-space-800/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/10 shadow-inner">
               {navLinks.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
+                if (link.href) {
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={scrollToContact}
+                      className="relative px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 text-slate-300 hover:text-white hover:bg-white/5"
+                    >
+                      {link.name}
+                    </a>
+                  );
+                }
+
+                const isActive = pathname === link.to;
                 return (
-                  <a
+                  <Link
                     key={link.name}
-                    href={link.href}
+                    to={link.to}
                     className={`relative px-3 py-1.5 text-xs xl:text-sm font-medium rounded-full transition-all duration-200 ${
                       isActive
                         ? 'text-white bg-gradient-to-r from-purple-600/80 to-brand-magenta/80 shadow-neon-purple'
@@ -120,7 +132,7 @@ export default function Header({ onOpenSponsorModal }) {
                     }`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
@@ -201,11 +213,24 @@ export default function Header({ onOpenSponsorModal }) {
           {/* Links */}
           <nav className="mt-6 flex flex-col gap-1.5">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              if (link.href) {
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={scrollToContact}
+                    className="px-4 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between text-slate-300 hover:text-white hover:bg-white/5"
+                  >
+                    <span>{link.name}</span>
+                  </a>
+                );
+              }
+
+              const isActive = pathname === link.to;
               return (
-                <a
+                <Link
                   key={link.name}
-                  href={link.href}
+                  to={link.to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                     isActive
@@ -215,7 +240,7 @@ export default function Header({ onOpenSponsorModal }) {
                 >
                   <span>{link.name}</span>
                   {isActive && <span className="w-1.5 h-1.5 rounded-full bg-brand-amber" />}
-                </a>
+                </Link>
               );
             })}
           </nav>
