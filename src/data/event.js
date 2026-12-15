@@ -19,8 +19,8 @@ export const eventData = {
   sponsorshipEndpoint: "https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT_HERE",
   
   contact: {
-    email: "info@juw.edu.pk",
-    phone: "(021) 36620857",
+    email: "csse@juw.edu.pk",
+    phone: "0335-7774601",
     address: "5C, Block 5 Nazimabad, Karachi, Pakistan",
     timings: "Mon - Fri: 8:30 AM - 4:00 PM",
   },

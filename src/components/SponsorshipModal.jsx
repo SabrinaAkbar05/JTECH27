@@ -118,11 +118,11 @@ export default function SponsorshipModal({ isOpen, onClose }) {
           origin: { y: 0.6 },
           colors: ['#fca311', '#9333ea', '#d946ef', '#06b6d4'],
         });
-      } catch (err) {
+      } catch {
         // Fallback silently if canvas-confetti is not loaded
       }
     } catch (err) {
-      setSubmitError(err.message || 'Something went wrong. Please try again or email info@juw.edu.pk.');
+      setSubmitError(err.message || 'Something went wrong. Please try again or email csse@juw.edu.pk.');
     } finally {
       setIsSubmitting(false);
     }
@@ -169,13 +169,13 @@ export default function SponsorshipModal({ isOpen, onClose }) {
             <div className="mb-6">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-amber/15 border border-brand-amber/40 text-brand-amber font-mono text-xs mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Partner with JTECH'27</span>
+                <span>Partnership Inquiry</span>
               </div>
               <h3 id="sponsor-modal-title" className="font-orbitron font-extrabold text-2xl sm:text-3xl text-white">
-                Become a <span className="text-brand-amber">Sponsor</span>
+                Become a <span className="text-brand-amber">Partner</span>
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                Join Pakistan's leading women-led tech showcase. Fill out the details below and our sponsorship committee will reach out within 24 hours.
+                Fill out the details below or write to <a href="mailto:csse@juw.edu.pk" className="text-brand-teal underline">csse@juw.edu.pk</a> and our organizing committee will reach out promptly.
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export default function SponsorshipModal({ isOpen, onClose }) {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="corporate@company.com"
+                    placeholder="partnerships@organization.com"
                     className={`w-full px-3.5 py-2.5 rounded-xl bg-space-800 text-white placeholder-slate-500 text-sm border focus:outline-none transition-colors ${
                       errors.email
                         ? 'border-red-500 focus:border-red-500'
@@ -292,7 +292,17 @@ export default function SponsorshipModal({ isOpen, onClose }) {
                   <Layers className="w-3.5 h-3.5 text-brand-teal" /> Sponsorship Tier *
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {['Platinum', 'Gold', 'Silver', 'Community Partner', 'Other'].map((tierOption) => (
+                  {[
+                    'Platinum',
+                    'Gold',
+                    'Silver',
+                    'Bronze',
+                    'Industry Partner',
+                    'Digital Sponsor',
+                    'Food Sponsor',
+                    'Tea Sponsor',
+                    'Other',
+                  ].map((tierOption) => (
                     <button
                       key={tierOption}
                       type="button"
@@ -333,9 +343,9 @@ export default function SponsorshipModal({ isOpen, onClose }) {
                 )}
               </div>
 
-              {/* Notice regarding endpoint */}
+              {/* Direct contact info from official proposal */}
               <div className="text-[11px] font-mono text-slate-400 bg-space-800/40 p-2.5 rounded-lg border border-white/5">
-                Note: Connected to secure JTECH JUW sponsor inbox. Responses sent within 24 working hours.
+                Direct inquiries: csse@juw.edu.pk · 0335-7774601 (Organizing Committee) · Ms. Soomaiya Hamid (0341-2571898)
               </div>
 
               {/* Submit CTA */}

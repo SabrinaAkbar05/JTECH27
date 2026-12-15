@@ -1,0 +1,125 @@
+"Timestamp","Project Title","Project Supervisor","Group Members","Problem Statement","Short Description ","Key Features of Project","Tools and Technology used","Website URL","Mobile Application (URL)","Screenshots of Web and Mobile Application (.zip file)"
+"2026/11/23 1:49:05 pm GMT+5","JUW Intellibot","Ms. Surayya Obaid","Wasifa Afroz (2023/COMP/BSCS/30332),
+Maryam Rida (2023/COMP/BSCS/30304), 
+Nimrah Sadaqat (2023/COMP/BSCS/30309),
+Fareeha Shazad (2023/COMP/BSCS/30292).","Students, faculty and prospective students (guests) at Jinnah University for Women often struggle to find basic information such as admissions, fee structures, exam schedules and departmental notices, because it is scattered across different offices, notice boards and staff members. This is time-consuming for users and creates repeated queries for staff.","JUW IntelliBot is a secure, role-based AI powered assistant for Jinnah University for Women on web and mobile. It uses RAG to give instant, 24/7 answers in English and Roman Urdu from admin-approved data only, helping students, faculty and guests to get accurate information quickly while reducing repeated queries for staff.","JUW chatbot for guests, students, faculty and staff
+Used by department and administrative blocks 
+RAG-based answers from official JUW data 
+Role-based access control 
+Intent-based guardrail 
+English and Roman Urdu support 
+Conversation memory
+Context-aware follow-up questions
+Hybrid semantic and keyword search
+Automatic document chunking and embeddings 
+Live JUW notices feed
+Saved chat sessions
+Text and File Based Entry","React.js, React Native (Expo), Node.js, Express.js, Firebase Firestore, LangChain, OpenAI GPT-5.6-luna, OpenAI GPT-4o-mini, RAG, Figma, Draw.io, GitHub, Render."," https://juw-intellibot-phase2-1.onrender.com","https://play.google.com/store/apps/details?id=com.juw.intellibot","https://drive.google.com/u/0/open?usp=forms_web&id=170hAOnF0coE42jRNZN5YvoxlkeRYGJqU"
+"2026/12/06 6:53:08 pm GMT+5","Presenova","Ms. Mehak Abbas","Fatima Ahmed 
+Hafiza Faiza Hina
+Lubaina Zafar
+Tuba Naeem","Students and professionals often struggle to deliver effective presentations due to poor content structure, grammatical errors, unclear speech, excessive filler words, limited eye contact, and inappropriate body posture. Existing tools lack an integrated approach to providing personalized and measurable feedback on presentation content, speech, and delivery. Presenova addresses this problem by providing an AI-powered platform for presentation analysis, practice, improvement, and preparation.","Presenova is an AI-powered presentation analysis and coaching platform designed to improve presentation content, communication skills, and delivery. It analyzes documents using the 7Cs of communication, evaluates speech and body language, provides personalized feedback, improves existing PowerPoint presentations, and generates customized slides. It helps students and professionals prepare for presentations, viva examinations, and project defenses.","1. Document Analyzer – Evaluates content using the 7Cs of communication, checks grammar and content quality, provides individual and overall scores, and generates feedback reports.
+
+2. Speech Analyzer – Analyzes recorded or uploaded speech, generates transcription, and evaluates speaking pace, filler words, and speech clarity.
+
+3. Video Analyzer – Analyzes presentation delivery, eye contact, body posture, and body language using computer vision.
+
+4. AI-Powered Presentation Rewriter – Improves existing PowerPoint content, corrects grammatical errors, and enhances clarity while preserving the original slide design.
+
+5. AI-Powered Slide Generator – Generates customized PowerPoint presentations based on user-provided topics and selected design themes.
+
+6. Personalized Feedback and Reports – Provides actionable recommendations, performance scores, and downloadable analysis reports to support presentation improvement.","• Frontend: React.js, TypeScript, Vite, HTML, CSS • Backend: Python, Flask, Flask-SocketIO, REST APIs • AI and NLP: Google Gemini API, Groq API, spaCy, Sentence Transformers • Computer Vision: MediaPipe, OpenCV • Speech and Audio Processing: Librosa, Speech-to-Text • Authentication and Database Services: Firebase • Document Processing: python-docx, python-pptx, PyPDF, PyMuPDF • Report Generation: ReportLab • Mobile Application: Android Studio, Java, Android WebView • Deployment: Netlify and Render • Version Control: Git and GitHub • Development Environment: Visual Studio Code","https://fyp-presenova.onrender.com","android-app/app/build/outputs/apk/debug/app-debug.apk","https://drive.google.com/u/0/open?usp=forms_web&id=1Yy0EVnegf6pYqLSR2U6Bdan9uZmE5a07"
+"2026/12/07 8:29:31 pm GMT+5","Resident Connect","Ms. Tehreem Qamar","Aiman Irfan, Fariha Iqbal, Mehwish Afsar, Shafaq Abdul Moiz","Residents of large residential societies often face difficulties accessing nearby shops and local service providers, finding rental or sale properties, staying informed about society announcements, and getting their complaints addressed transparently. Existing communication methods, such as scattered WhatsApp groups and informal networks, make information difficult to access and manage. Additionally, local businesses and home-based service providers often lack visibility among society residents. These challenges create communication gaps, inconvenience, and inefficiencies in community management.","Resident Connect is an integrated digital community management platform designed to connect residents, local businesses, service providers, and society administration through a centralized digital system. It provides features such as a local marketplace, property listings, complaint management, and community announcements, making everyday services and information more accessible while improving communication and operational efficiency within residential societies.","1. Digital Marketplace: Connects residents with nearby shops, local businesses, and resident service providers, making products and services easier to discover.
+
+2. Property Listings: Enables users to explore and access residential properties available for sale or rent within the community.
+
+3. Complaint Management: Allows residents to submit complaints, track their status, and facilitates administrators in managing and addressing reported issues.
+
+4. Community Announcements: Provides a centralized platform for sharing important society announcements, updates, notices, and information.
+
+5. AI Chatbot: Assists users in finding information about society rules, regulations, SOPs, and notices through conversational interactions.","Frontend: React.js, Flutter, Backend: Node.js, Express.js, Database: MongoDB, Development Tools: Visual Studio Code, Android Studio, Git, GitHub","https://resident-connect.onrender.com/","https://play.google.com/store/apps/details?id=com.residentconnect","https://drive.google.com/u/0/open?usp=forms_web&id=1f4eEMK9IGvdFka_T_0Da4m6WFLXCWCm5"
+"2026/12/09 8:35:00 pm GMT+5","AttackShield","Ms. Soomaiya Hamid","Neha Maqbool, Abiha Afsar, Rooman Noori, Humna Amjad","Traditional firewalls rely on predefined rules and struggle to detect evolving cyber threats. AttackShield use AI to monitor network traffic, detect anomalies, identify potential attacks, and automatically block malicious activities, providing real-time network protection.","AttackShield is an AI-Based Firewall System designed to protect networks from modern internet-based cyberattacks. It uses AI-driven threat detection, real-time network monitoring, and automated firewall protection. Its unique features include Web Security Filter, Email Spam Detection, and Integrated Penetration Testing, along with IDS/IPS and intelligent packet filtering. AttackShield aims to provide an All-in-One Security Solution by combining multiple cybersecurity features into a single centralized platform.","- AI-Based Threat Detection
+- Real-Time Network Monitoring
+- Intrusion Detection System (IDS)
+- Intrusion Prevention System (IPS)
+- Automated Firewall Rule Generation
+- Anomaly Detection
+- Web Security Filter
+- Email Spam Detection
+- Integrated Penetration Testing
+- User and Entity Behavior Analytics (UEBA)
+- Alert & Notification System
+- Role-Based Access Control (Admin & Corporate)
+- Centralized Security Dashboard","HTML, CSS, Javascript, Python(Flask), Ubuntu (Linux), VMWare, IPTables, AI/ML, Isolation Forest, Auto Encoder, SSH(Secure Shell), tcpdump, Apache Web Server, Git & Github, Firebase.","https://4neha789.github.io/AttackShield/","","https://drive.google.com/u/0/open?usp=forms_web&id=16MliFFeZq0WNDd4fbTsoduzzJVvktSzC"
+"2026/12/09 9:36:23 pm GMT+5","Career Nest","Ms. Ushna Tasleem","Aleena Rafi","Students often face difficulty in choosing the right career path based on their skills and interests. Students have to visit multiple platforms to find jobs, internships, courses, and career-related resources. Different platforms have different requirements and processes which can be confusing for students. Managing information from multiple platforms can be time-consuming and inconvenient. Students may struggle to identify the skills and qualifications required for specific career opportunities. ","Career Nest is a centralized career development platform designed to support students and fresh graduates in Pakistan. It provides a convenient way to explore job and internship opportunities access learning courses create professional resumes, and track applications. The platform aims to simplify career planning and help users improve their skills gain professional knowledge and prepare for future employment opportunities through one user-friendly system. ","Pakistani Focused Platform: A career platform designed to help Pakistani students and graduates find jobs, internships, and learning opportunities. 
+Resume Builder: Create and download professional resumes using different templates. Resume + skill gap Analyzer: An intelligent tool that analyzes resumes identifies skill gaps. Application Tracking:  Monitor the status of submitted job and internship applications. Notifications: Receive updates about applications and platform activities. 
+Job Search & Applications: Browse available jobs and apply for suitable positions. Internship Search & Applications: Explore and apply for internship opportunities. User Authentication: Secure signup, login, and password recovery. 
+User Profile Management: Create and update personal and professional information. 
+Admin Dashboard: Manage users, jobs, internships, courses, and other platform content. Mobile Application: Access Career Nest features through a Flutter-based mobile app. Online Courses: Access learning materials, lessons, and quizzes. ","Frontend Development: HTML, CSS, JavaScript Mobile App Development: Flutter, Dart Backend & Database: Firebase Fire store Authentication: Firebase Authentication Code Editor: Visual Studio Code Version Control: Git, GitHub AI Integration: Resume & Skill Gap Analysis "," https://careernestwebsite.netlify.app/index.html ","","https://drive.google.com/u/0/open?usp=forms_web&id=1LXFu44phBKuxam7QOv-c1XhViCFxd5xe"
+"2026/12/09 9:55:58 pm GMT+5","VR LabeXplorer","Ms.Hafiza Anisa Ahmed","Eiman Yousuf, Lamia Memon, Muqeeba Waqar, and Waniya Butt.","Traditional science education relies heavily on physical laboratories, but many educational institutions face challenges such as limited equipment, high infrastructure and maintenance costs, insufficient space, overcrowding, safety risks, and restricted access. Schools and colleges in remote areas and villages often lack adequate laboratory facilities or have none at all. These limitations reduce students' opportunities for hands-on experimentation, resulting in poor conceptual understanding, reduced engagement, and insufficient practical knowledge. Furthermore, the lack of affordable, accessible, and curriculum-aligned laboratory resources creates unequal learning opportunities and widens the educational gap between urban and rural students.","VR LabeXplorer – Immersive Labs for Real Learning – is an innovative web and mobile based virtual laboratory platform designed for students to perform Physics, Chemistry, and Biology practicals in interactive 3D environments. It combines Virtual Reality (VR), Artificial Intelligence (AI), and modern web and mobile technologies to make practical science education accessible, engaging, safe, and cost-effective. The platform offers virtual experiments, AI-powered academic assistance, online quizzes through the website, performance analytics, and dedicated web portals for students, teachers, organizations, and system administrators. Its Android mobile application enables students to access virtual laboratories and track their practical learning progress conveniently.","- Immersive 3D virtual labs with English and Urdu support.
+- Curriculum-aligned Physics, Chemistry, and Biology practicals.
+- AI-powered Lab Assistant for instant guidance.
+- Practical and quiz assignments with automated quiz scoring and AI feedback.
+- Student progress tracking and performance analytics.","React.js, TypeScript, Node.js, Express.js, Flutter, Dart, Unity 3D, C#, WebGL, Firebase (Firestore, Authentication, Hosting), Google Gemini API, Figma, Android Studio, Git and GitHub.","https://vr-labexplorer-e6f8d.web.app/","Deployment in process.","https://drive.google.com/u/0/open?usp=forms_web&id=1uClhyroyKJ_X2w4r0Vo9REtlnjSxsa9r"
+"2026/12/09 11:20:52 pm GMT+5","Women on Wheels (WoW)","Ms. Hira Sultan","1. Malaika Jawed 
+2. Mehak Merchant
+3. Haniya Ali
+4. Shameen Fatima","Women in Karachi face various safety concerns, harassment risks, and difficulties while using public and private transportation. Finding reliable female drivers, ensuring safe travel, and accessing affordable transportation options can be challenging. Existing ride-hailing services do not always address the specific safety and privacy needs of female passengers. Therefore, there is a need for a secure, reliable, and women-focused transportation system that connects female passengers with verified female drivers.
+","Women on Wheels (WoW) is a women-focused smart transportation platform designed to provide safe, reliable, and convenient travel for women in Karachi. The system connects female passengers with verified female drivers through ride-hailing and ride-sharing services. It includes features such as real-time ride tracking, AI-based smart fare prediction, scheduled rides, emergency SOS, in-app communication, and driver verification. The platform consists of passenger and driver mobile applications and websites, along with an administrative web dashboard for managing and monitoring the system.
+","- Female Driver Verification: Admin approval and verification of female drivers before they can access the platform.
+- Ride-Hailing: Book a ride instantly through the Ride Now feature.
+- Ride-Sharing and Carpooling: Connect passengers travelling along similar routes.
+- Scheduled Rides: Book rides in advance for convenient travel planning.
+- AI-Based Smart Fare Prediction: Predict estimated fares based on distance and travel time, with suggested fare ranges.
+- Real-Time Ride Tracking: Track rides and monitor journey progress.
+- Emergency SOS: An emergency alert feature to help passengers during unsafe situations.
+- In-App Communication: Communicate with drivers and passengers without sharing personal phone numbers.
+- WoW Assistant: Integrated chatbot to assist users with platform-related queries.
+- Ratings and Reviews: Allow passengers to rate and review their ride experiences.
+- Lost and Found: Report and manage belongings lost during rides.
+- Admin Dashboard: Manage users, driver applications, rides, payments, and platform activities.
+","Frontend Development: Flutter (Dart), HTML5, CSS3, JavaScript | Backend & Database: Firebase Authentication, Cloud Firestore, Firebase Storage, PHP | APIs & Integration: Mapbox API, Google Sign-In, WebRTC, Google STUN | AI Integration: AI-Based Smart Fare Prediction, Chatbot | Development Tools: Visual Studio Code, Android Studio, Firebase Console, Git, GitHub.","https://womenonwheels.infinityfreeapp.com/ Admin side: https://womenonwheels.infinityfreeapp.com/admin/login.php","https://play.google.com/store/apps/details?id=com.women_on_wheels_app","https://drive.google.com/u/0/open?usp=forms_web&id=1IPl7F4GM77Pjlv6ddu3ViPdOp-zGgWnn"
+"2026/12/10 1:54:45 am GMT+5","Creovator","Ms. Soomaiya Hamid","1. Laiba Danish 
+2 . Imsha Anmol
+3. Maya Khurshid Anwar
+4 . Alishba Iftikhar","Event organizers manage registrations, attendance, ID cards, and certificates manually using separate tools, which is time-consuming and error-prone. There is a need for one platform that automates the entire event workflow.","Creovator is an all-in-one event management platform with a design studio. It automates Emails ,registration, QR-based attendance, and ID card and certificate generation.","
+• Design Studio (Posters, Banners, ID Cards, Certificates)
+• Multi-Day Event Scheduling
+• Participant Registration and Excel Bulk Import
+• Automated QR Codes, Attendance Tracking, and Verification
+• Automated ID Card and Certificate Generation
+• Email Notifications
+• Real-Time Dashboard and Analytics
+• Event Branding Management
+• Role-Based Access Control","Frontend: React.js, TypeScript, Vite, Tailwind CSS, Shadcn UI  Backend & Database: Supabase, PostgreSQL, Supabase Authentication, Storage, Edge Functions  AI Integration: Google Gemini API  Design & Graphics: Fabric.js  QR Code: QRCode.js  Additional Libraries: JSZip, XLSX, Sonner  Mobile Application: React Native, Expo (if included in your implemented mobile application)  Development Tools: Visual Studio Code, GitHub","www.creovator.vercel.app","-","https://drive.google.com/u/0/open?usp=forms_web&id=1phRKo88W5zLGbUTohouPVTGE9V9Ce25t"
+"2026/12/12 12:32:04 am GMT+5","MedScribeAI","Ms. Hira Tariq","Sumayya Shahid 
+Muskan Kamran
+Habiba Idrees
+Myera Syed ","Traditional outpatient departments (OPDs) in Pakistan rely heavily on manual patient registration, appointment management, handwritten medical records, and lengthy documentation processes. These practices lead to long waiting times, administrative workload, documentation errors, and inefficient patient management. There is a need for an intelligent, automated solution that streamlines OPD workflows while reducing the burden on receptionists and doctors.","MedScribe AI is an AI-powered OPD automation system designed to simplify healthcare operations. It features an AI receptionist for patient registration, appointment scheduling, and patient inquiries, along with an AI-powered medical documentation assistant that converts doctor-patient conversations into structured SOAP notes and electronic medical records (EMRs). It aims to improve efficiency, reduce paperwork, and streamline outpatient department workflows.","• AI-powered virtual receptionist for patient interaction and inquiries.
+• Automated patient registration and appointment booking.
+• Doctor and appointment availability management.
+• Patient record search and retrieval.
+• AI-powered speech-to-text transcription of doctor-patient conversations.
+• Urdu and English language support.
+• Automatic generation of structured SOAP notes (Subjective, Objective, Assessment, and Plan).
+• AI-assisted medical documentation and medicine suggestions for doctor review.
+• Electronic Medical Record (EMR) management.
+• Centralized patient information and streamlined OPD workflow.","Frontend: React.js, Vite, Tailwind CSS Backend: Python, FastAPI Database: PostgreSQL, Supabase AI/ML: OpenAI Whisper, Large Language Models (LLMs), NLP, Speech-to-Text AI Voice Receptionist: ElevenLabs Conversational AI API Integration: REST APIs Development Tools: Git, GitHub, VS Code Deployment: Vercel, Render","https://medscribe-ai-gamma.vercel.app/","","https://drive.google.com/u/0/open?usp=forms_web&id=19F3RGHi7aUVhZ4xhqq9ixfgPWsdHSeW7"
+"2026/12/12 2:28:03 pm GMT+5","Aevion. AI","Ms. Tehreem Qamar","Dua Mansoor 
+Tasbiha Anwar Adil
+Tooba Qamar
+Amna Noman","Educators spend considerable time performing repetitive academic and productivity-related tasks, including preparing educational content, creating quizzes, writing academic emails, developing presentations, managing schedules, and generating professional social media content.
+
+These activities are frequently handled through separate applications and manual processes, resulting in fragmented workflows, increased workload, time consumption, and reduced productivity. Existing tools may address individual tasks but do not necessarily provide an integrated solution that brings these activities together.
+
+Aevion.AI addresses this problem by providing an AI-powered, centralized platform that automates and simplifies multiple teaching, academic, and professional tasks through specialized AI-powered modules. It aims to reduce manual effort, improve workflow efficiency, and provide users with an accessible solution through web and mobile applications.","Aevion.AI is an AI-powered teaching assistant and productivity platform designed primarily for educators, with additional functionalities for students and professionals. It integrates six main modules: LinkedIn Post Studio, Academic Email Assistant, Quiz Studio, Lesson Slide Studio, PDF Lesson Studio, and Reminder. The platform uses Large Language Model (LLM) technology to support content generation, academic communication, quiz creation, and presentation preparation. It also provides interactive quiz management, real-time student assessments, performance reporting, and reminder management. Available through web and mobile applications, Aevion.AI provides a centralized environment for managing educational and professional activities while allowing users to review and customize AI-generated content.","AI-Powered LinkedIn Post Studio: Generates professional LinkedIn posts for teachers related to achievements, research, or academic events.
+
+Academic Email Writer: Drafts formal emails for class announcements, deadlines, feedback, and administrative communication.
+
+AI Quiz Studio: Automatically creates quizzes from lecture slides, PDFs, or topic inputs.
+
+Lesson Slide Studio: Turns a topic or a rough outline into a ready-to-present slide deck in minutes.
+
+PDF-to-Slide Conversion: Converts lecture notes or research PDFs directly into a structured, presentable slide deck.
+
+Smart Teaching Reminders: Manages teaching tasks, deadlines, and reminders — with alerts before due dates so nothing slips.","MERN Stack, Groq API, LangChain","https://aevion-ai.vercel.app/","https://play.google.com/store/apps/details?id=com.aevion.mobile&pcampaignid=web_share","https://drive.google.com/u/0/open?usp=forms_web&id=1N3tm1TUu6-F1nRMpcedrH2qQDXJbX8EI"

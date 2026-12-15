@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { Cpu, Sparkles, Filter, Code2 } from 'lucide-react';
+import { Cpu } from 'lucide-react';
 import { projectsData, projectTechFilters } from '../data/projects';
 import ProjectCard from './ProjectCard';
 
 export default function Projects() {
-  const [selectedFilter, setSelectedFilter] = useState('All Tech');
+  const [selectedFilter, setSelectedFilter] = useState(projectTechFilters[0]);
 
   const filteredProjects =
-    selectedFilter === 'All Tech'
+    selectedFilter === projectTechFilters[0]
       ? projectsData
       : projectsData.filter((p) => p.category === selectedFilter);
 

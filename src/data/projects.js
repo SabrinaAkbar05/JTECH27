@@ -1,90 +1,324 @@
 export const projectTechFilters = [
-  "All Tech",
+  "All Projects",
   "AI & Machine Learning",
-  "Healthcare & Biotech",
+  "Healthcare & AI",
+  "Cybersecurity & AI",
   "Mobile & Flutter",
-  "IoT & Smart Systems",
-  "FinTech & Web3"
+  "VR & EdTech",
+  "Web & SaaS"
 ];
 
 export const projectsData = [
   {
     id: 1,
-    title: "NeuroScan AI: Early Breast Tumor & Retinopathy Detection",
-    supervisor: "Dr. Sumaira Kausar",
+    title: "JUW Intellibot",
+    supervisor: "Ms. Surayya Obaid",
     category: "AI & Machine Learning",
-    description: "An ensemble deep convolutional neural network web & mobile platform providing real-time multi-class diagnostic triage with 98.4% clinical validation accuracy.",
-    groupMembers: ["Ayesha Mansoor", "Fatima Zehra", "Mahnoor Tariq"],
-    techStack: ["PyTorch", "FastAPI", "React", "Docker", "Tailwind CSS"],
-    websiteUrl: "https://neuroscan-demo.vercel.app",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.neuroscan.ai",
-    status: "Best FYP Gold Medalist",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
+    description:
+      "A secure, role-based AI assistant for Jinnah University for Women on web and mobile using RAG to deliver instant, 24/7 answers in English and Roman Urdu from official university data.",
+    features: [
+      "RAG-based answers from official JUW data",
+      "English and Roman Urdu support",
+      "Role-based access control & intent guardrails",
+      "Live JUW notices feed & context-aware follow-ups"
+    ],
+    groupMembers: [
+      "Wasifa Afroz",
+      "Maryam Rida",
+      "Nimrah Sadaqat",
+      "Fareeha Shazad"
+    ],
+    techStack: [
+      "React.js",
+      "React Native (Expo)",
+      "Node.js",
+      "Express.js",
+      "Firebase Firestore",
+      "LangChain",
+      "OpenAI GPT-4o-mini",
+      "RAG"
+    ],
+    websiteUrl: "https://juw-intellibot-phase2-1.onrender.com",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.juw.intellibot"
   },
   {
     id: 2,
-    title: "AquaSense: Autonomous Urban IoT Water Quality Telemetry",
-    supervisor: "Engr. Hina Rafique",
-    category: "IoT & Smart Systems",
-    description: "Solar-powered smart buoy network monitoring TDS, pH, microbial turbidity, and chlorine concentrations across Karachi water reservoirs with live alert dispatch.",
-    groupMembers: ["Zainab Tariq", "Sadaf Rehman", "Alishba Khan"],
-    techStack: ["ESP32", "MQTT", "Node.js", "InfluxDB", "Flutter"],
-    websiteUrl: "https://aquasense-iot.juw.edu.pk",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.aquasense.monitor",
-    status: "Incubation Grant Winner",
-    image: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80"
+    title: "Presenova",
+    supervisor: "Ms. Mehak Abbas",
+    category: "AI & Machine Learning",
+    description:
+      "An AI-powered presentation analysis and coaching platform evaluating documents with the 7Cs of communication, speech clarity, and delivery posture to help users prepare for defenses and talks.",
+    features: [
+      "Document Analyzer using 7Cs of communication",
+      "Speech Analyzer for pace, clarity & filler words",
+      "Computer-vision eye contact & posture feedback",
+      "AI slide generator & PowerPoint rewriter"
+    ],
+    groupMembers: [
+      "Fatima Ahmed",
+      "Hafiza Faiza Hina",
+      "Lubaina Zafar",
+      "Tuba Naeem"
+    ],
+    techStack: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Python",
+      "Flask",
+      "Google Gemini API",
+      "MediaPipe",
+      "OpenCV",
+      "Firebase"
+    ],
+    websiteUrl: "https://fyp-presenova.onrender.com",
+    playStoreUrl: ""
   },
   {
     id: 3,
-    title: "FinFlow: AI-Powered Micro-Credit for Women Micro-Entrepreneurs",
-    supervisor: "Prof. Dr. Nargis Anjum",
-    category: "FinTech & Web3",
-    description: "Alternative credit scoring engine leveraging digital receipt parsing and behavioral data to provide instant micro-loans for unbanked women cottage businesses.",
-    groupMembers: ["Maryam Bilal", "Syeda Javeria", "Laiba Arshad"],
-    techStack: ["Next.js", "Python", "PostgreSQL", "Tailwind CSS", "Stripe API"],
-    websiteUrl: "https://finflow-juw.app",
-    playStoreUrl: "", // Intentionally empty to test button hiding!
-    status: "Industry Choice Award",
-    image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80"
+    title: "Resident Connect",
+    supervisor: "Ms. Tehreem Qamar",
+    category: "Mobile & Flutter",
+    description:
+      "An integrated digital community management platform connecting residents, local businesses, service providers, and society administration through a centralized marketplace, listings, and complaint portal.",
+    features: [
+      "Digital marketplace for local shops & services",
+      "Residential property buy/rent listings",
+      "Transparent complaint submission & tracking",
+      "Community announcements & AI SOP chatbot"
+    ],
+    groupMembers: [
+      "Aiman Irfan",
+      "Fariha Iqbal",
+      "Mehwish Afsar",
+      "Shafaq Abdul Moiz"
+    ],
+    techStack: [
+      "React.js",
+      "Flutter",
+      "Node.js",
+      "Express.js",
+      "MongoDB"
+    ],
+    websiteUrl: "https://resident-connect.onrender.com/",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.residentconnect"
   },
   {
     id: 4,
-    title: "Bayan: Real-Time Urdu Sign Language (USL) Bidirectional Translator",
-    supervisor: "Ms. Afsheen Riaz",
-    category: "Mobile & Flutter",
-    description: "Mobile assistive application performing on-device real-time gesture recognition of Pakistan Sign Language translated into synthesized Urdu voice and subtitles.",
-    groupMembers: ["Hafsa Siddiqui", "Wajiha Noor", "Bisma Farooq"],
-    techStack: ["Flutter", "TensorFlow Lite", "MediaPipe", "Dart", "Firebase"],
-    websiteUrl: "", // Intentionally empty to test button hiding!
-    playStoreUrl: "https://play.google.com/store/apps/details?id=pk.edu.juw.bayan",
-    status: "Ignite National FYP Fund",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+    title: "AttackShield",
+    supervisor: "Ms. Soomaiya Hamid",
+    category: "Cybersecurity & AI",
+    description:
+      "An AI-based firewall system protecting networks from evolving cyber threats with real-time traffic monitoring, IDS/IPS, anomaly detection, web filtering, and automated firewall rules.",
+    features: [
+      "AI-based threat & anomaly detection",
+      "Intrusion Detection & Prevention (IDS/IPS)",
+      "Automated firewall rule generation",
+      "Web security filter & integrated pentesting"
+    ],
+    groupMembers: [
+      "Neha Maqbool",
+      "Abiha Afsar",
+      "Rooman Noori",
+      "Humna Amjad"
+    ],
+    techStack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Python (Flask)",
+      "Ubuntu Linux",
+      "IPTables",
+      "Isolation Forest",
+      "Firebase"
+    ],
+    websiteUrl: "https://4neha789.github.io/AttackShield/",
+    playStoreUrl: "",
+    image: "/jtech2026/_DSC8147.JPG"
   },
   {
     id: 5,
-    title: "Safecab: Autonomous Predictive Route Guardian for Female Commuters",
-    supervisor: "Engr. Hina Rafique",
+    title: "Career Nest",
+    supervisor: "Ms. Ushna Tasleem",
     category: "Mobile & Flutter",
-    description: "Edge-computed safety telemetry with sudden vehicle deviation alerts, SOS audio distress classification, and verified emergency guardian link dispatch.",
-    groupMembers: ["Khadija Noor", "Anum Shakeel", "Rimsha Javed"],
-    techStack: ["React Native", "Express.js", "Google Maps API", "WebSockets", "MongoDB"],
-    websiteUrl: "https://safecab-guardian.com",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.safecab.guardian",
-    status: "Top 3 Hackathon Winner",
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+    description:
+      "A centralized career development platform for Pakistani students and fresh graduates offering job and internship discovery, resume templates, AI skill-gap analysis, and application tracking.",
+    features: [
+      "Pakistan-focused job & internship board",
+      "Resume builder & AI skill-gap analyzer",
+      "Application status tracking & notifications",
+      "Web portal and Flutter mobile application"
+    ],
+    groupMembers: [
+      "Aleena Rafi"
+    ],
+    techStack: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Flutter",
+      "Dart",
+      "Firebase Firestore"
+    ],
+    websiteUrl: "https://careernestwebsite.netlify.app/index.html",
+    playStoreUrl: ""
   },
   {
     id: 6,
-    title: "MedChain: Zero-Knowledge Electronic Health Record Fabric",
-    supervisor: "Dr. Sumaira Kausar",
-    category: "Healthcare & Biotech",
-    description: "HIPAA-compliant decentralized patient record management utilizing zk-SNARKs to permit cross-hospital medical histories without exposing raw confidential biometric data.",
-    groupMembers: ["Sara Ahmed", "Hira Khalid", "Mehak Munir"],
-    techStack: ["Solidity", "Hardhat", "TypeScript", "Ethers.js", "IPFS"],
-    websiteUrl: "https://medchain-juw.io",
-    playStoreUrl: "", // Intentionally empty to test button hiding!
-    status: "Published in IEEE Access",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+    title: "VR LabeXplorer",
+    supervisor: "Ms. Hafiza Anisa Ahmed",
+    category: "VR & EdTech",
+    description:
+      "An immersive 3D virtual laboratory web and mobile platform enabling students to perform Physics, Chemistry, and Biology practicals safely with an AI Lab Assistant and Urdu/English support.",
+    features: [
+      "Immersive 3D Physics, Chemistry & Biology labs",
+      "English and Urdu language support",
+      "AI Lab Assistant for instant experiment guidance",
+      "Automated quiz scoring & performance analytics"
+    ],
+    groupMembers: [
+      "Eiman Yousuf",
+      "Lamia Memon",
+      "Muqeeba Waqar",
+      "Waniya Butt"
+    ],
+    techStack: [
+      "React.js",
+      "TypeScript",
+      "Node.js",
+      "Flutter",
+      "Unity 3D",
+      "C#",
+      "WebGL",
+      "Firebase",
+      "Google Gemini API"
+    ],
+    websiteUrl: "https://vr-labexplorer-e6f8d.web.app/",
+    playStoreUrl: ""
+  },
+  {
+    id: 7,
+    title: "Women on Wheels (WoW)",
+    supervisor: "Ms. Hira Sultan",
+    category: "Mobile & Flutter",
+    description:
+      "A women-focused smart transportation platform in Karachi connecting female passengers with verified female drivers, featuring live ride tracking, AI fare prediction, ride-sharing, and SOS alerts.",
+    features: [
+      "Admin-verified female driver onboarding",
+      "Ride-hailing, carpooling & scheduled rides",
+      "AI-based smart fare prediction & live tracking",
+      "Emergency SOS & privacy-safe in-app calls"
+    ],
+    groupMembers: [
+      "Malaika Jawed",
+      "Mehak Merchant",
+      "Haniya Ali",
+      "Shameen Fatima"
+    ],
+    techStack: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "PHP",
+      "Mapbox API",
+      "WebRTC"
+    ],
+    websiteUrl: "https://womenonwheels.infinityfreeapp.com/",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.women_on_wheels_app",
+    image: "/jtech2026/_DSC8173.JPG"
+  },
+  {
+    id: 8,
+    title: "Creovator",
+    supervisor: "Ms. Soomaiya Hamid",
+    category: "Web & SaaS",
+    description:
+      "An all-in-one event management platform with a built-in design studio automating multi-day scheduling, Excel bulk registration, QR-based attendance, ID cards, certificates, and analytics.",
+    features: [
+      "Built-in design studio for posters & badges",
+      "Participant registration & Excel bulk import",
+      "Automated QR attendance & verification",
+      "Auto-generated ID cards, certificates & emails"
+    ],
+    groupMembers: [
+      "Laiba Danish",
+      "Imsha Anmol",
+      "Maya Khurshid Anwar",
+      "Alishba Iftikhar"
+    ],
+    techStack: [
+      "React.js",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Google Gemini API",
+      "Fabric.js"
+    ],
+    websiteUrl: "https://www.creovator.vercel.app",
+    playStoreUrl: ""
+  },
+  {
+    id: 9,
+    title: "MedScribeAI",
+    supervisor: "Ms. Hira Tariq",
+    category: "Healthcare & AI",
+    description:
+      "An AI-powered outpatient department (OPD) automation system featuring a conversational AI receptionist, Urdu/English consultation transcription, and automated structured SOAP notes and EMRs.",
+    features: [
+      "AI virtual receptionist for OPD registration",
+      "Urdu & English speech-to-text transcription",
+      "Automated structured SOAP note generation",
+      "Centralized Electronic Medical Records (EMR)"
+    ],
+    groupMembers: [
+      "Sumayya Shahid",
+      "Muskan Kamran",
+      "Habiba Idrees",
+      "Myera Syed"
+    ],
+    techStack: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Supabase",
+      "OpenAI Whisper",
+      "ElevenLabs"
+    ],
+    websiteUrl: "https://medscribe-ai-gamma.vercel.app/",
+    playStoreUrl: "",
+    image: "/jtech2026/_DSC8322.JPG"
+  },
+  {
+    id: 10,
+    title: "Aevion.AI",
+    supervisor: "Ms. Tehreem Qamar",
+    category: "AI & Machine Learning",
+    description:
+      "An AI-powered teaching assistant and productivity suite on web and mobile uniting quiz generation, lesson slide creation, PDF-to-slide conversion, academic email drafting, and smart reminders.",
+    features: [
+      "AI Quiz Studio from slides, PDFs, or topics",
+      "Lesson Slide Studio & PDF-to-Slide converter",
+      "Academic Email Writer & LinkedIn Post Studio",
+      "Real-time assessments & teaching reminders"
+    ],
+    groupMembers: [
+      "Dua Mansoor",
+      "Tasbiha Anwar Adil",
+      "Tooba Qamar",
+      "Amna Noman"
+    ],
+    techStack: [
+      "MERN Stack",
+      "Groq API",
+      "LangChain"
+    ],
+    websiteUrl: "https://aevion-ai.vercel.app/",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.aevion.mobile&pcampaignid=web_share"
   }
 ];
 

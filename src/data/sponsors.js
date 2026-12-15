@@ -169,47 +169,100 @@ export const sponsorsData = [
   }
 ];
 
+export const sponsorshipProposalPdfUrl = "/sponsorship%20form/JTECH27-Sponsorship-Proposal_c.pdf";
+
 export const sponsorshipTiersInfo = [
   {
-    tier: "Platinum Sponsor",
-    amount: "PKR 500,000",
+    tier: "Platinum Sponsorship",
+    amount: "PKR 300,000",
     benefits: [
-      "Keynote address & opening ceremony address",
-      "Prime logo placement on all physical & digital media",
-      "Dedicated recruitment & product expo booth",
-      "Full participant resume booklet & talent pipeline access",
-      "VIP networking dinner with industry leaders & deans"
+      "Exclusive recognition as the Platinum Sponsor",
+      "Most prominent logo placement on main stage backdrop & welcome boards",
+      "Featured placement on the event website homepage with clickable link",
+      "Dedicated company profile & social media promotion",
+      "Premium exhibition booth for direct engagement with participants",
+      "Shield of Recognition awarded to company representative"
     ],
     highlight: true
   },
   {
-    tier: "Gold Sponsor",
-    amount: "PKR 300,000",
+    tier: "Gold Sponsorship",
+    amount: "PKR 200,000",
     benefits: [
-      "Exclusive workshop hosting / technical session",
-      "Prominent logo on main stage & official banners",
-      "Standard booth space in the Innovation Arena",
-      "Direct engagement with top FYP winning teams"
+      "Recognition as the Gold Sponsor",
+      "Prominent logo placement on welcome boards & main stage backdrop",
+      "Featured logo and brief company profile on the event website",
+      "Social media promotion before and during the event",
+      "Standard exhibition/display space (subject to availability)",
+      "Shield of Recognition awarded to company representative"
     ],
     highlight: false
   },
   {
-    tier: "Silver Sponsor",
+    tier: "Silver Sponsorship",
     amount: "PKR 150,000",
     benefits: [
-      "Logo branding on website, bags, and event guide",
-      "Social media spotlight campaign across all channels",
-      "Access to project demo day and awards ceremony"
+      "Recognition as the Silver Sponsor",
+      "Logo placement on event backdrop, selected banners & program sheet",
+      "Company logo and brief description featured on the event website",
+      "Social media acknowledgement through official channels",
+      "Shield of Recognition awarded to company representative"
     ],
     highlight: false
   },
   {
-    tier: "Community Partner",
-    amount: "In-Kind / Ecosystem",
+    tier: "Bronze Sponsorship",
+    amount: "PKR 100,000",
     benefits: [
-      "Logo feature in community partners section",
-      "Cross-promotional digital mentions and shoutouts",
-      "Access to co-host fringe community meetups"
+      "Recognition as the Bronze Sponsor",
+      "Logo placement on selected banners, standees & program sheet",
+      "Company logo featured on the event website",
+      "Social media acknowledgement on official platforms",
+      "Shield of Recognition awarded to company representative"
+    ],
+    highlight: false
+  },
+  {
+    tier: "Industry Partners",
+    amount: "Souvenirs for 50+ participants",
+    benefits: [
+      "Recognition as an Industry Partner",
+      "Provide branded souvenirs, merchandise, or giveaways for participants",
+      "Company name or logo featured under Industry Partners on website",
+      "Social media acknowledgement & official event video recognition"
+    ],
+    highlight: false
+  },
+  {
+    tier: "Digital Sponsorship",
+    amount: "Digital Signage & Media Wall",
+    benefits: [
+      "Recognition as the Official Digital Partner",
+      "Prominent logo placement on website with clickable company link",
+      "Inclusion in email marketing campaigns & social media promotions",
+      "Shield of Recognition awarded to company representative"
+    ],
+    highlight: false
+  },
+  {
+    tier: "Food Sponsorship",
+    amount: "Food for 50+ participants",
+    benefits: [
+      "Recognition as the Official Food Partner",
+      "Exclusive branding at designated dining and refreshment areas",
+      "Logo featured on food signage, website & program materials",
+      "Shield of Recognition awarded to company representative"
+    ],
+    highlight: false
+  },
+  {
+    tier: "Tea Sponsorship",
+    amount: "Tea for 100+ participants",
+    benefits: [
+      "Recognition as the Official Tea Partner",
+      "Exclusive branding at designated tea and refreshment counters",
+      "Logo featured on tea signage, website & program materials",
+      "Shield of Recognition awarded to company representative"
     ],
     highlight: false
   }
