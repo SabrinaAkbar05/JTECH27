@@ -11,7 +11,6 @@ import Projects from './components/Projects';
 import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import ParticlesBackground from './components/ParticlesBackground';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -34,16 +33,11 @@ export default function App() {
   const [sponsorModalOpen, setSponsorModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0b0b1a] text-slate-100 relative selection:bg-brand-amber selection:text-black flex flex-col">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 relative selection:bg-brand-amber selection:text-white flex flex-col">
       <ScrollManager />
 
-      {/* Interactive canvas starfield & neural network particles */}
-      <ParticlesBackground />
-
-      {/* Sticky Translucent Blur Header */}
       <Header onOpenSponsorModal={() => setSponsorModalOpen(true)} />
 
-      {/* Page Routes */}
       <main className="flex-1">
         <Routes>
           <Route
@@ -67,13 +61,10 @@ export default function App() {
         </Routes>
       </main>
 
-      {/* Connect With Us (Footer) */}
       <Footer onOpenSponsorModal={() => setSponsorModalOpen(true)} />
 
-      {/* Floating Scroll to Top button with progress ring */}
       <ScrollToTop />
 
-      {/* Sponsorship Form Modal */}
       <SponsorshipModal
         isOpen={sponsorModalOpen}
         onClose={() => setSponsorModalOpen(false)}

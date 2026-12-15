@@ -1,149 +1,171 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, Sparkles, Calendar, MapPin, Award, Users, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 import Countdown from './Countdown';
 import { eventData } from '../data/event';
 import csseLogo from '../assets/csse-logo.png';
 import jtechLogo from '../assets/jtech-logo.png';
+import juwSeal from '../assets/juw-seal.png';
 
 export default function Hero({ onOpenSponsorModal }) {
-  // Typing effect for tagline with blinking cursor
-  const fullText = eventData.tagline;
-  const [displayedText, setDisplayedText] = useState('');
-  const [isTypingDone, setIsTypingDone] = useState(false);
-
-  useEffect(() => {
-    let index = 0;
-    const interval = setInterval(() => {
-      if (index <= fullText.length) {
-        setDisplayedText(fullText.slice(0, index));
-        index++;
-      } else {
-        setIsTypingDone(true);
-        clearInterval(interval);
-      }
-    }, 35);
-
-    return () => clearInterval(interval);
-  }, [fullText]);
-
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-20 flex flex-col justify-center items-center overflow-hidden circuit-pattern"
+      className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 bg-gradient-to-b from-[#fdf8fb] via-white to-[#f8fafc] border-b border-slate-200"
     >
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[600px] h-[340px] sm:h-[600px] bg-gradient-to-tr from-purple-900/30 via-brand-magenta/20 to-brand-teal/20 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute top-10 right-10 w-72 h-72 bg-brand-amber/10 rounded-full blur-[90px] pointer-events-none" />
-
-      {/* Visual scanning line effect */}
-      <div className="scanline" />
-
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        {/* Presenting Institution & Dept Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-space-800/90 border border-purple-500/30 backdrop-blur-md shadow-lg shadow-purple-950/40 mb-6">
-          <span className="flex h-2 w-2 rounded-full bg-brand-amber animate-ping" />
-          <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-wide text-slate-300">
-            {eventData.presentedBy}, JUW Presents
-          </span>
-        </div>
-
-        {/* Hero Title & CS&SE Logo Side-by-Side on Desktop */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-6 sm:gap-8 my-2">
-          {/* Main Title */}
-          <div className="text-center md:text-left">
-            <h1 className="font-orbitron font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white uppercase drop-shadow-2xl">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-purple-200">
-                JTECH
-              </span>
-              <span className="text-brand-amber text-glow-amber ml-1">'27</span>
-            </h1>
-            <p className="font-orbitron tracking-widest text-xs sm:text-sm text-brand-teal font-semibold mt-1">
-              INSPIRING WOMEN IN TECHNOLOGY
-            </p>
-          </div>
-
-          {/* Tastefully Showcased 3D CS&SE Emblem */}
-          <div className="relative group">
-            <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-brand-purple via-brand-magenta to-brand-teal opacity-50 blur-lg group-hover:opacity-80 transition duration-500" />
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-space-800/90 border border-white/15 p-2.5 backdrop-blur-md shadow-2xl flex items-center justify-center animate-float">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        {/* University, Event & Department Logos Together */}
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7 mb-7">
+          <div className="flex flex-col items-center">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex items-center justify-center">
               <img
-                src={csseLogo}
-                alt="Department of Computer Science & Software Engineering JUW Logo"
-                className="w-full h-full object-contain filter drop-shadow-lg"
+                src={juwSeal}
+                alt="Jinnah University for Women Seal"
+                className="w-full h-full object-contain"
               />
             </div>
+            <span className="mt-2 text-[11px] font-medium text-slate-600">
+              Jinnah University for Women
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border-2 border-brand-plum/25 p-2 shadow-md flex items-center justify-center">
+              <img
+                src={jtechLogo}
+                alt="JTECH Official Logo — Inspiring Women in Technology"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <span className="mt-2 text-[11px] font-semibold text-brand-plum">
+              JTECH Official Emblem
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-slate-200 p-2 shadow-sm flex items-center justify-center">
+              <img
+                src={csseLogo}
+                alt="Department of Computer Science and Software Engineering Logo"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <span className="mt-2 text-[11px] font-medium text-slate-600">
+              Dept. of CS &amp; SE
+            </span>
           </div>
         </div>
 
-        {/* Typing Tagline */}
-        <div className="h-14 sm:h-12 flex items-center justify-center max-w-2xl mt-4 px-2">
-          <p className="text-sm sm:text-base md:text-lg text-slate-300 font-sans leading-relaxed">
-            {displayedText}
-            <span
-              className={`inline-block w-2 h-4 sm:h-5 ml-1 bg-brand-amber align-middle ${
-                isTypingDone ? 'animate-pulse' : 'animate-ping'
-              }`}
-            />
-          </p>
+        {/* Consistent Date Banner */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-plum/10 border border-brand-plum/25 text-brand-plum text-xs sm:text-sm font-semibold mb-4">
+          <Calendar className="w-4 h-4" />
+          <span>{eventData.displayDate}</span>
         </div>
 
-        {/* Live Countdown Component */}
+        {/* Main Heading */}
+        <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-slate-900">
+          JTECH<span className="text-brand-plum">’26</span>
+        </h1>
+        <p className="font-display font-semibold tracking-wide text-sm sm:text-base text-brand-teal uppercase mt-2">
+          {eventData.theme}
+        </p>
+
+        {/* Official Introductory Description (Department name only) */}
+        <p className="mt-4 max-w-2xl text-base sm:text-lg text-slate-700 leading-relaxed">
+          {eventData.introDescription}
+        </p>
+
+        {/* Live Countdown */}
         <Countdown targetDate={eventData.targetDate} />
 
-        {/* Date and Venue Metadata Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-mono text-slate-300 mb-8 py-2 px-4 rounded-xl bg-space-800/40 border border-white/5">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-brand-amber" />
+        {/* Event Metadata Strip */}
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-700 mb-8 py-2.5 px-5 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <div className="flex items-center gap-2 font-medium">
+            <Calendar className="w-4 h-4 text-brand-plum" />
             <span>{eventData.displayDate}</span>
           </div>
-          <div className="hidden sm:block text-slate-600">|</div>
-          <div className="flex items-center gap-2">
+          <div className="hidden sm:block text-slate-300">|</div>
+          <div className="flex items-center gap-2 font-medium">
             <MapPin className="w-4 h-4 text-brand-teal" />
-            <span>Karachi, Pakistan</span>
+            <span>{eventData.venue}</span>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-          {/* Primary CTA Amber button */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
           <a
             href={eventData.registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base text-space-950 bg-brand-amber hover:bg-brand-amber-hover shadow-neon-amber active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-brand-plum hover:bg-brand-plum-dark shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Register Now</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4" />
           </a>
 
-          {/* Secondary CTA Become a Sponsor */}
           <button
+            type="button"
             onClick={onOpenSponsorModal}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-space-800/80 hover:bg-space-700/80 border border-white/15 hover:border-brand-magenta/60 backdrop-blur-md shadow-glass active:scale-95 transition-all duration-200 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-brand-plum bg-white hover:bg-slate-50 border border-brand-plum/30 shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-brand-magenta" />
-            <span>Become a Sponsor</span>
+            <span>Become a Partner</span>
           </button>
         </div>
 
-        {/* Key Event Stats Badges */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mt-14 sm:mt-16">
-          {eventData.stats.map((stat, i) => (
+        {/* Expected Impact Stats */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mt-12">
+          {eventData.stats.map((stat) => (
             <div
               key={stat.label}
-              className="p-3 sm:p-4 rounded-xl bg-space-800/60 border border-white/5 backdrop-blur-sm text-center hover:border-purple-500/30 transition-colors"
+              className="card-surface rounded-xl p-4 text-center"
             >
-              <div className="font-orbitron font-extrabold text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-brand-amber via-brand-magenta to-brand-teal">
+              <div className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum">
                 {stat.value}
               </div>
-              <div className="text-[11px] sm:text-xs font-mono text-slate-400 mt-1">
+              <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
                 {stat.label}
               </div>
             </div>
           ))}
         </div>
+
+        {/* Previous JTECH 2026 Banner Highlight (using existing photograph) */}
+        <div className="mt-12 w-full max-w-4xl card-surface rounded-2xl overflow-hidden text-left grid grid-cols-1 md:grid-cols-12">
+          <div className="md:col-span-5 bg-slate-100">
+            <img
+              src="/jtech2026/_DSC8139.JPG"
+              alt="Previous JTECH 2026 main stage banner at Jinnah University for Women"
+              className="w-full h-52 md:h-full object-cover object-center"
+            />
+          </div>
+          <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-center">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-plum">
+              Previous Edition Highlight
+            </span>
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+              JTECH 2026 Main Stage &amp; Campus Showcase
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              Featuring the previous JTECH 2026 main stage banner alongside faculty leaders, industry partners, and student project showcases.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                to="/gallery"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-plum hover:text-brand-plum-dark"
+              >
+                <span>View Featured Moments</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/sponsors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal hover:underline"
+              >
+                <span>See Previous Sponsors</span>
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Heart } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { FacebookIcon, TwitterXIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
-import { eventData } from '../data/event';
+import { eventData, mainNavLinks } from '../data/event';
 import juwSeal from '../assets/juw-seal.png';
 import jtechLogo from '../assets/jtech-logo.png';
 
@@ -22,33 +22,29 @@ export default function Footer({ onOpenSponsorModal }) {
     setNewsletterEmail('');
   };
 
-  const navLinks = [
-    { name: 'Home', to: '/' },
-    { name: 'Our Team', to: '/team' },
-    { name: 'Sponsors & Partners', to: '/sponsors' },
-    { name: 'Photo Gallery', to: '/gallery' },
-    { name: 'Featured Projects', to: '/projects' },
-    { name: 'Voices & Academia', to: '/testimonials' },
-  ];
+  const scrollToContact = (e) => {
+    e.preventDefault();
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <footer id="contact" className="relative bg-space-950 pt-20 pb-12 border-t border-white/10 overflow-hidden">
-      {/* Background glow lines */}
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-purple-900/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Newsletter Section */}
-        <div className="rounded-3xl p-6 sm:p-10 bg-space-900/80 border border-white/10 backdrop-blur-md mb-16 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <footer id="contact" className="bg-brand-plum text-white pt-16 pb-10 border-t border-brand-plum-dark">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Newsletter / Updates Card */}
+        <div className="rounded-2xl p-6 sm:p-8 bg-white/10 border border-white/15 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-teal">
-                Stay Updated
+              <span className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                Event Updates
               </span>
-              <h3 className="font-orbitron font-extrabold text-2xl sm:text-3xl text-white mt-1">
-                Making better things takes time.
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-white mt-1">
+                {eventData.displayDate}
               </h3>
-              <p className="mt-2 text-sm sm:text-base text-slate-300 font-sans leading-relaxed">
-                Drop us your email to stay in the know as we work. Be the first to receive keynote reveals, hackathon registration alerts, and VIP pass opportunities.
+              <p className="mt-1.5 text-sm text-white/85 leading-relaxed">
+                Leave your email to receive schedule updates, keynote announcements, and participation notices.
               </p>
             </div>
 
@@ -63,28 +59,26 @@ export default function Footer({ onOpenSponsorModal }) {
                         setNewsletterEmail(e.target.value);
                         if (emailError) setEmailError('');
                       }}
-                      placeholder="Enter your email address..."
-                      className="flex-1 px-4 py-3 rounded-xl bg-space-800 text-white placeholder-slate-500 text-sm border border-white/10 focus:outline-none focus:border-brand-amber transition-colors"
+                      placeholder="Enter your email address"
+                      className="flex-1 px-4 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-amber-300"
                     />
                     <button
                       type="submit"
-                      className="px-6 py-3 rounded-xl font-bold text-sm text-space-950 bg-brand-amber hover:bg-brand-amber-hover shadow-neon-amber active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl font-semibold text-sm text-slate-900 bg-amber-400 hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>Subscribe</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </div>
                   {emailError && (
-                    <span className="text-xs text-red-400 block pl-1">
-                      {emailError}
-                    </span>
+                    <span className="text-xs text-amber-200 block pl-1">{emailError}</span>
                   )}
                 </form>
               ) : (
-                <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 flex items-center gap-3 text-emerald-300">
-                  <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-400" />
-                  <span className="text-sm font-sans font-medium">
-                    You're in! We'll keep you posted with exclusive JTECH'27 dispatch.
+                <div className="p-3.5 rounded-xl bg-white/15 border border-white/25 flex items-center gap-3 text-white">
+                  <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-amber-300" />
+                  <span className="text-sm font-medium">
+                    Thank you! Your email has been noted for JTECH’26 updates.
                   </span>
                 </div>
               )}
@@ -92,65 +86,65 @@ export default function Footer({ onOpenSponsorModal }) {
           </div>
         </div>
 
-        {/* Main Footer Content Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
-          {/* Col 1: Brand & Logos */}
+        {/* Main Footer Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          {/* Col 1: Brand & Intro */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full bg-white p-1 shadow-md">
-                <img src={juwSeal} alt="JUW Seal" className="w-full h-full object-contain" />
+              <div className="w-11 h-11 rounded-full bg-white p-1 shadow-sm">
+                <img src={juwSeal} alt="Jinnah University for Women Seal" className="w-full h-full object-contain" />
               </div>
-              <div className="w-12 h-12 rounded-full bg-white p-1 shadow-md">
+              <div className="w-11 h-11 rounded-full bg-white p-1 shadow-sm">
                 <img src={jtechLogo} alt="JTECH Logo" className="w-full h-full object-contain" />
               </div>
               <div>
-                <span className="font-orbitron font-extrabold text-xl text-white">
-                  JTECH<span className="text-brand-amber">'27</span>
+                <span className="font-display font-bold text-lg text-white">
+                  JTECH’26
                 </span>
-                <span className="block text-xs font-mono text-brand-teal">
-                  Jinnah University for Women
+                <span className="block text-xs text-amber-300">
+                  15th &amp; 16th January 2027
                 </span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed max-w-sm">
-              The flagship annual technology festival organized by the Department of Computer Science & Software Engineering, celebrating and accelerating female innovation in Pakistan.
+            <p className="text-sm text-white/85 leading-relaxed max-w-md">
+              {eventData.introDescription}
             </p>
 
-            {/* Social Icons */}
-            <div className="flex items-center gap-2 pt-2">
+            {/* Social Links */}
+            <div className="flex items-center gap-2 pt-1">
               <a
-                href="https://facebook.com/juwofficial"
+                href={eventData.socials[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-space-800 hover:bg-space-700 text-slate-300 hover:text-brand-amber flex items-center justify-center border border-white/10 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition-colors"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://twitter.com/juwofficial"
+                href={eventData.socials[1].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-space-800 hover:bg-space-700 text-slate-300 hover:text-brand-teal flex items-center justify-center border border-white/10 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition-colors"
                 aria-label="X Twitter"
               >
                 <TwitterXIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://instagram.com/juwofficial"
+                href={eventData.socials[2].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-space-800 hover:bg-space-700 text-slate-300 hover:text-brand-magenta flex items-center justify-center border border-white/10 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition-colors"
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com/school/jinnah-university-for-women"
+                href={eventData.socials[3].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-space-800 hover:bg-space-700 text-slate-300 hover:text-brand-amber flex items-center justify-center border border-white/10 transition-colors"
+                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center border border-white/15 transition-colors"
                 aria-label="LinkedIn"
               >
                 <LinkedInIcon className="w-4 h-4" />
@@ -158,28 +152,39 @@ export default function Footer({ onOpenSponsorModal }) {
             </div>
           </div>
 
-          {/* Col 2: Quick Links */}
+          {/* Col 2: Quick Navigation (exact match with Header navLinks) */}
           <div className="lg:col-span-3">
-            <h4 className="font-orbitron font-bold text-sm text-white uppercase tracking-wider mb-4">
+            <h4 className="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">
               Quick Navigation
             </h4>
             <ul className="space-y-2.5">
-              {navLinks.map((link) => (
+              {mainNavLinks.map((link) => (
                 <li key={link.name}>
-                  <Link
-                    to={link.to}
-                    className="text-xs sm:text-sm text-slate-300 hover:text-brand-amber transition-colors flex items-center gap-1.5"
-                  >
-                    <span className="text-brand-teal/60">›</span> {link.name}
-                  </Link>
+                  {link.href ? (
+                    <a
+                      href={link.href}
+                      onClick={scrollToContact}
+                      className="text-sm text-white/85 hover:text-amber-300 transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.to}
+                      className="text-sm text-white/85 hover:text-amber-300 transition-colors"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
               <li>
                 <button
+                  type="button"
                   onClick={onOpenSponsorModal}
-                  className="text-xs sm:text-sm text-brand-teal hover:text-brand-amber transition-colors flex items-center gap-1.5"
+                  className="text-sm text-amber-300 hover:text-amber-200 font-medium transition-colors cursor-pointer"
                 >
-                  <span className="text-brand-amber">›</span> Sponsorship Inquiries
+                  Become a Partner
                 </button>
               </li>
             </ul>
@@ -187,40 +192,40 @@ export default function Footer({ onOpenSponsorModal }) {
 
           {/* Col 3: Contact Info */}
           <div className="lg:col-span-4 space-y-3.5">
-            <h4 className="font-orbitron font-bold text-sm text-white uppercase tracking-wider mb-4">
-              Connect With Us
+            <h4 className="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">
+              Contact Information
             </h4>
 
-            <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
-              <Mail className="w-4 h-4 text-brand-amber mt-0.5 flex-shrink-0" />
+            <div className="flex items-start gap-3 text-sm text-white/90">
+              <Mail className="w-4 h-4 text-amber-300 mt-0.5 flex-shrink-0" />
               <div>
-                <span className="block text-[11px] font-mono text-slate-400">Email Address</span>
+                <span className="block text-xs text-white/70">Department Email</span>
                 <a
                   href={`mailto:${eventData.contact.email}`}
-                  className="hover:text-brand-amber transition-colors font-mono"
+                  className="hover:text-amber-300 transition-colors font-medium"
                 >
                   {eventData.contact.email}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
-              <Phone className="w-4 h-4 text-brand-teal mt-0.5 flex-shrink-0" />
+            <div className="flex items-start gap-3 text-sm text-white/90">
+              <Phone className="w-4 h-4 text-amber-300 mt-0.5 flex-shrink-0" />
               <div>
-                <span className="block text-[11px] font-mono text-slate-400">Phone Hotline</span>
+                <span className="block text-xs text-white/70">Organizing Committee</span>
                 <a
                   href={`tel:${eventData.contact.phone}`}
-                  className="hover:text-brand-teal transition-colors font-mono"
+                  className="hover:text-amber-300 transition-colors font-medium"
                 >
                   {eventData.contact.phone}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
-              <MapPin className="w-4 h-4 text-brand-magenta mt-0.5 flex-shrink-0" />
+            <div className="flex items-start gap-3 text-sm text-white/90">
+              <MapPin className="w-4 h-4 text-amber-300 mt-0.5 flex-shrink-0" />
               <div>
-                <span className="block text-[11px] font-mono text-slate-400">Campus Location</span>
+                <span className="block text-xs text-white/70">Campus Location</span>
                 <span>{eventData.contact.address}</span>
               </div>
             </div>
@@ -228,15 +233,10 @@ export default function Footer({ onOpenSponsorModal }) {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs font-mono text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-white/80">
           <p>
-            © 2027 JTECH, Department of CS&SE, Jinnah University for Women
+            {eventData.displayDate} · Department of Computer Science and Software Engineering, Jinnah University for Women
           </p>
-          <div className="flex items-center gap-1">
-            <span>Designed with</span>
-            <Heart className="w-3.5 h-3.5 text-brand-magenta fill-brand-magenta" />
-            <span>for Women in Technology</span>
-          </div>
         </div>
       </div>
     </footer>

@@ -1,16 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
-export default function Lightbox({
-  isOpen,
-  images,
-  currentIndex,
-  onClose,
-  onNext,
-  onPrev,
-}) {
+export default function Lightbox({ isOpen, images, currentIndex, onClose, onNext, onPrev }) {
   const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -30,28 +22,25 @@ export default function Lightbox({
     };
   }, [isOpen, onClose, onNext, onPrev]);
 
-  if (!isOpen || images.length === 0) return null;
+  if (!isOpen || !images || images.length === 0) return null;
 
-  const currentImage = images[currentIndex];
+  const currentItem = images[currentIndex];
+  if (!currentItem) return null;
 
-  // Touch handlers for mobile swipe
   const handleTouchStart = (e) => {
     touchStartX.current = e.changedTouches[0].screenX;
   };
 
   const handleTouchEnd = (e) => {
-    touchEndX.current = e.changedTouches[0].screenX;
-    const diff = touchStartX.current - touchEndX.current;
-    if (diff > 50) {
-      onNext(); // swipe left -> next
-    } else if (diff < -50) {
-      onPrev(); // swipe right -> prev
-    }
+    const touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX.current - touchEndX;
+    if (diff > 50) onNext();
+    else if (diff < -50) onPrev();
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex flex-col justify-between bg-slate-950/90 backdrop-blur-sm p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label="Image Lightbox"
@@ -59,75 +48,62 @@ export default function Lightbox({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top Bar with Info and Close */}
+      {/* Top Bar */}
       <div
-        className="absolute top-4 left-4 right-4 flex items-center justify-between text-white z-50 pointer-events-auto"
+        className="flex items-center justify-between text-white z-20"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3">
-          <span className="px-3 py-1 rounded-full bg-space-800/80 border border-white/10 text-xs font-mono text-brand-teal">
-            {currentImage.category}
-          </span>
-          <span className="text-xs font-mono text-slate-400">
-            {currentIndex + 1} / {images.length}
-          </span>
+        <div className="text-xs sm:text-sm font-medium text-white/80">
+          {currentIndex + 1} / {images.length} · {currentItem.category}
         </div>
-
         <button
+          type="button"
           onClick={onClose}
-          className="p-2.5 rounded-full bg-space-800/80 hover:bg-space-700 text-white transition-colors border border-white/10"
-          aria-label="Close Lightbox"
+          className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          aria-label="Close lightbox"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Prev Button */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          onPrev();
-        }}
-        className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-space-900/70 hover:bg-space-800 text-white transition-colors border border-white/10 z-50 focus:outline-none"
-        aria-label="Previous Image"
-      >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
-
-      {/* Next Button */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          onNext();
-        }}
-        className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-space-900/70 hover:bg-space-800 text-white transition-colors border border-white/10 z-50 focus:outline-none"
-        aria-label="Next Image"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
-
-      {/* Main Image Container */}
+      {/* Main Image */}
       <div
-        className="relative max-w-5xl max-h-[85vh] flex flex-col items-center justify-center"
+        className="relative flex-1 flex items-center justify-center my-4 min-h-0"
         onClick={(e) => e.stopPropagation()}
       >
+        <button
+          type="button"
+          onClick={onPrev}
+          className="hidden sm:flex p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors mr-4"
+          aria-label="Previous image"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+
         <img
-          src={currentImage.full || currentImage.thumbnail}
-          alt={currentImage.title}
-          className="max-h-[70vh] sm:max-h-[75vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-white/10"
+          src={currentItem.full || currentItem.thumbnail}
+          alt={currentItem.title}
+          className="max-h-[75vh] max-w-full object-contain rounded-xl shadow-2xl"
         />
 
-        {/* Caption */}
-        <div className="mt-4 text-center max-w-2xl px-4">
-          <h4 className="font-orbitron font-bold text-lg sm:text-xl text-white">
-            {currentImage.title}
-          </h4>
-          <p className="mt-1 text-xs sm:text-sm text-slate-300">
-            {currentImage.description}
-          </p>
-        </div>
+        <button
+          type="button"
+          onClick={onNext}
+          className="hidden sm:flex p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors ml-4"
+          aria-label="Next image"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+      </div>
+
+      {/* Caption */}
+      <div
+        className="text-center max-w-2xl mx-auto text-white z-20"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h4 className="font-display font-bold text-base sm:text-lg">{currentItem.title}</h4>
+        <p className="text-xs sm:text-sm text-white/80 mt-1">{currentItem.description}</p>
       </div>
     </div>
   );
 }
-
