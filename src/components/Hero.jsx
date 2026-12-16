@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, MapPin } from 'lucide-react';
 import Countdown from './Countdown';
@@ -7,7 +7,41 @@ import csseLogo from '../assets/csse-logo.png';
 import jtechLogo from '../assets/jtech-logo.png';
 import juwSeal from '../assets/juw-seal.png';
 
+const previousHighlightSlides = [
+  {
+    src: '/jtech2026/_DSC8322.JPG',
+    alt: 'Distinguished guest evaluating student project at JTECH 2026',
+    caption: 'Distinguished Guest & Project Evaluation — JTECH 2026',
+  },
+  {
+    src: '/jtech2026/IMG_0697.jpg',
+    alt: 'JTECH 2026 Kickoff Celebration at Jinnah University for Women',
+    caption: 'JTECH 2026 Kickoff Moment',
+  },
+  {
+    src: '/jtech2026/_DSC8256.JPG',
+    alt: 'Contour Software booth at JTECH 2026',
+    caption: 'Industry Booths — JTECH 2026',
+  },
+  {
+    src: '/jtech2026/_DSC8261.JPG',
+    alt: 'KAISPE booth at JTECH 2026',
+    caption: 'Industry Partners Exhibition — JTECH 2026',
+  },
+];
+
 export default function Hero({ onOpenSponsorModal }) {
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % previousHighlightSlides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentSlide = previousHighlightSlides[slideIndex];
+
   return (
     <section
       id="home"
@@ -51,7 +85,7 @@ export default function Hero({ onOpenSponsorModal }) {
 
           <div className="text-center sm:text-left">
             <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-slate-900 leading-none">
-              JTECH<span className="text-brand-plum">’26</span>
+              JTECH <span className="text-brand-plum">2027</span>
             </h1>
             <p className="font-display font-semibold tracking-wide text-sm sm:text-base text-brand-teal uppercase mt-2">
               {eventData.theme}
@@ -80,64 +114,61 @@ export default function Hero({ onOpenSponsorModal }) {
           </div>
         </div>
 
-        {/* Action Buttons */}
+        {/* Action Button: Become a Sponsor / Partner */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
-          <a
-            href={eventData.registrationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-brand-plum hover:bg-brand-plum-dark shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Register Now</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-
           <button
             type="button"
             onClick={onOpenSponsorModal}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-brand-plum bg-white hover:bg-slate-50 border border-brand-plum/30 shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-brand-plum hover:bg-brand-plum-dark shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Become a Partner</span>
+            <span>Become a Sponsor / Partner</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
+
+          <Link
+            to="/projects"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-brand-plum bg-white hover:bg-slate-50 border border-brand-plum/30 shadow-sm transition-colors flex items-center justify-center gap-2"
+          >
+            <span>Explore Projects</span>
+          </Link>
         </div>
 
-        {/* Expected Impact Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mt-12">
-          {eventData.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="card-surface rounded-xl p-4 text-center"
-            >
-              <div className="font-display font-extrabold text-2xl sm:text-3xl text-brand-plum">
-                {stat.value}
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Previous JTECH 2026 Banner Highlight (using existing photograph) */}
+        {/* Previous JTECH 2026 Edition Highlight (Auto-rotating real event & guest photos) */}
         <div className="mt-12 w-full max-w-4xl card-surface rounded-2xl overflow-hidden text-left grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-5 bg-slate-100">
+          <div className="md:col-span-5 bg-slate-100 relative">
             <img
-              src="/jtech2026/_DSC8139.JPG"
-              alt="Previous JTECH 2026 main stage banner at Jinnah University for Women"
-              className="w-full h-52 md:h-full object-cover object-center"
+              key={currentSlide.src}
+              src={currentSlide.src}
+              alt={currentSlide.alt}
+              className="w-full h-56 md:h-64 object-cover object-center transition-opacity duration-500"
             />
+            {/* Slide Selector Dots */}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-900/55 px-2.5 py-1 rounded-full">
+              {previousHighlightSlides.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setSlideIndex(idx)}
+                  aria-label={`Show highlight ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    slideIndex === idx ? 'w-5 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
+
           <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-brand-plum">
               Previous Edition Highlight
             </span>
             <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
-              JTECH 2026 Main Stage &amp; Campus Showcase
+              JTECH 2026 — Distinguished Guests &amp; Showcase
             </h2>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Featuring the previous JTECH 2026 main stage banner alongside faculty leaders, industry partners, and student project showcases.
+              {currentSlide.caption}. View highlights from our previous edition including distinguished guests, the JTECH 2026 kickoff, and industry booths.
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-4">
               <Link
                 to="/gallery"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-plum hover:text-brand-plum-dark"
@@ -149,7 +180,7 @@ export default function Hero({ onOpenSponsorModal }) {
                 to="/sponsors"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-teal hover:underline"
               >
-                <span>See Previous Sponsors</span>
+                <span>See 2026 Sponsors</span>
               </Link>
             </div>
           </div>

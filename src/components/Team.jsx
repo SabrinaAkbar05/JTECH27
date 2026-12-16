@@ -21,7 +21,7 @@ export default function Team() {
             Executive Team
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            The student executive leadership for JTECH’26 at the Department of Computer Science and Software Engineering.
+            The student executive leadership for JTECH 2027 at the Department of Computer Science and Software Engineering.
           </p>
 
           {teamData.categories.length > 1 && (

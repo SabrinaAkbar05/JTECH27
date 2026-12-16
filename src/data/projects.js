@@ -39,7 +39,8 @@ export const projectsData = [
       "RAG"
     ],
     websiteUrl: "https://juw-intellibot-phase2-1.onrender.com",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.juw.intellibot"
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.juw.intellibot",
+    logo: "/PROJECT%20LOGOS/JUW%20INTELLIBOT.png"
   },
   {
     id: 2,
@@ -101,7 +102,8 @@ export const projectsData = [
       "MongoDB"
     ],
     websiteUrl: "https://resident-connect.onrender.com/",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.residentconnect"
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.residentconnect",
+    logo: "/PROJECT%20LOGOS/RESIDENT%20CONNECT.webp"
   },
   {
     id: 4,
@@ -133,8 +135,7 @@ export const projectsData = [
       "Firebase"
     ],
     websiteUrl: "https://4neha789.github.io/AttackShield/",
-    playStoreUrl: "",
-    image: "/jtech2026/_DSC8147.JPG"
+    playStoreUrl: ""
   },
   {
     id: 5,
@@ -161,7 +162,8 @@ export const projectsData = [
       "Firebase Firestore"
     ],
     websiteUrl: "https://careernestwebsite.netlify.app/index.html",
-    playStoreUrl: ""
+    playStoreUrl: "",
+    logo: "/PROJECT%20LOGOS/CAREERNEST.jpeg"
   },
   {
     id: 6,
@@ -225,7 +227,7 @@ export const projectsData = [
     ],
     websiteUrl: "https://womenonwheels.infinityfreeapp.com/",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.women_on_wheels_app",
-    image: "/jtech2026/_DSC8173.JPG"
+    logo: "/PROJECT%20LOGOS/WOMENONWHEEL.png"
   },
   {
     id: 8,
@@ -291,7 +293,7 @@ export const projectsData = [
     ],
     websiteUrl: "https://medscribe-ai-gamma.vercel.app/",
     playStoreUrl: "",
-    image: "/jtech2026/_DSC8322.JPG"
+    logo: "/PROJECT%20LOGOS/MEDSCRIBE%20AI.png"
   },
   {
     id: 10,
@@ -318,7 +320,7 @@ export const projectsData = [
       "LangChain"
     ],
     websiteUrl: "https://aevion-ai.vercel.app/",
-    playStoreUrl: "https://play.google.com/store/apps/details?id=com.aevion.mobile&pcampaignid=web_share"
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.aevion.mobile&pcampaignid=web_share",
+    logo: "/PROJECT%20LOGOS/AEVION%20AI.svg"
   }
 ];
-

@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ExternalLink } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import juwSeal from '../assets/juw-seal.png';
 import jtechLogo from '../assets/jtech-logo.png';
-import { eventData, mainNavLinks } from '../data/event';
+import { mainNavLinks } from '../data/event';
 
 export default function Header({ onOpenSponsorModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -61,11 +61,11 @@ export default function Header({ onOpenSponsorModal }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
-            {/* Left Brand */}
+            {/* Left Brand (No date in header) */}
             <Link
               to="/"
               className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-plum rounded-lg p-0.5"
-              aria-label="JTECH’26 Home"
+              aria-label="JTECH 2027 Home"
             >
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center p-1 shadow-sm">
                 <img
@@ -83,10 +83,7 @@ export default function Header({ onOpenSponsorModal }) {
               </div>
               <div className="hidden min-[420px]:block text-left pl-0.5">
                 <span className="block font-display text-sm sm:text-base font-bold tracking-tight text-brand-plum">
-                  JTECH’26
-                </span>
-                <span className="block text-[11px] font-medium text-slate-500">
-                  15th &amp; 16th Jan 2027
+                  JTECH 2027
                 </span>
               </div>
             </Link>
@@ -124,24 +121,15 @@ export default function Header({ onOpenSponsorModal }) {
               })}
             </nav>
 
-            {/* Right Actions */}
+            {/* Right Actions (No Register Now button) */}
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={onOpenSponsorModal}
-                className="hidden md:inline-flex items-center justify-center px-3.5 py-2 text-xs sm:text-sm font-semibold text-brand-plum bg-white hover:bg-slate-50 border border-brand-plum/30 rounded-lg transition-colors cursor-pointer"
+                className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-brand-plum hover:bg-brand-plum-dark rounded-lg shadow-sm transition-colors cursor-pointer"
               >
-                Become a Partner
+                Become a Sponsor / Partner
               </button>
-
-              <a
-                href={eventData.registrationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-brand-plum hover:bg-brand-plum-dark rounded-lg shadow-sm transition-colors cursor-pointer"
-              >
-                Register Now
-              </a>
 
               <button
                 type="button"
@@ -179,10 +167,7 @@ export default function Header({ onOpenSponsorModal }) {
               <div className="w-9 h-9 rounded-full bg-white border border-slate-200 p-1">
                 <img src={jtechLogo} alt="JTECH Logo" className="w-full h-full object-contain" />
               </div>
-              <div>
-                <span className="font-display font-bold text-brand-plum text-base">JTECH’26</span>
-                <span className="block text-[11px] text-slate-500">15th &amp; 16th Jan 2027</span>
-              </div>
+              <span className="font-display font-bold text-brand-plum text-base">JTECH 2027</span>
             </div>
             <button
               type="button"
@@ -228,27 +213,16 @@ export default function Header({ onOpenSponsorModal }) {
           </nav>
         </div>
 
-        <div className="pt-5 border-t border-slate-200 space-y-2.5">
-          <a
-            href={eventData.registrationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="w-full py-2.5 flex items-center justify-center gap-2 bg-brand-plum text-white font-semibold text-sm rounded-lg"
-          >
-            <span>Register Now</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
-
+        <div className="pt-5 border-t border-slate-200">
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenSponsorModal();
             }}
-            className="w-full py-2.5 flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-brand-plum font-semibold border border-slate-200 rounded-lg text-sm"
+            className="w-full py-2.5 flex items-center justify-center bg-brand-plum hover:bg-brand-plum-dark text-white font-semibold rounded-lg text-sm cursor-pointer"
           >
-            Become a Partner
+            Become a Sponsor / Partner
           </button>
         </div>
       </aside>

@@ -44,7 +44,7 @@ export default function Footer({ onOpenSponsorModal }) {
                 {eventData.displayDate}
               </h3>
               <p className="mt-1.5 text-sm text-white/85 leading-relaxed">
-                Leave your email to receive schedule updates, keynote announcements, and participation notices.
+                Leave your email to receive schedule updates, speaker announcements, and participation notices.
               </p>
             </div>
 
@@ -78,7 +78,7 @@ export default function Footer({ onOpenSponsorModal }) {
                 <div className="p-3.5 rounded-xl bg-white/15 border border-white/25 flex items-center gap-3 text-white">
                   <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-amber-300" />
                   <span className="text-sm font-medium">
-                    Thank you! Your email has been noted for JTECH’26 updates.
+                    Thank you! Your email has been noted for JTECH 2027 updates.
                   </span>
                 </div>
               )}
@@ -99,10 +99,10 @@ export default function Footer({ onOpenSponsorModal }) {
               </div>
               <div>
                 <span className="font-display font-bold text-lg text-white">
-                  JTECH’26
+                  JTECH 2027
                 </span>
                 <span className="block text-xs text-amber-300">
-                  15th &amp; 16th January 2027
+                  {eventData.shortDate}
                 </span>
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function Footer({ onOpenSponsorModal }) {
                   onClick={onOpenSponsorModal}
                   className="text-sm text-amber-300 hover:text-amber-200 font-medium transition-colors cursor-pointer"
                 >
-                  Become a Partner
+                  Become a Sponsor / Partner
                 </button>
               </li>
             </ul>

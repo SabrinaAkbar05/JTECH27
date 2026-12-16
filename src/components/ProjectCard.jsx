@@ -10,28 +10,41 @@ export default function ProjectCard({ project }) {
   return (
     <div className="card-surface card-surface-hover rounded-2xl p-6 flex flex-col justify-between">
       <div>
-        {project.image && (
-          <div className="aspect-[16/10] w-full rounded-xl overflow-hidden mb-4 bg-slate-100 border border-slate-200">
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-        )}
+        {/* Project Logo Box (from public/PROJECT LOGOS) */}
+        <div className="flex items-center gap-3.5 mb-4">
+          {project.logo ? (
+            <div className="w-16 h-16 rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-center flex-shrink-0 shadow-sm">
+              <img
+                src={project.logo}
+                alt={`${project.title} Logo`}
+                loading="lazy"
+                className="w-full h-full object-contain"
+              />
+            </div>
+          ) : (
+            <div className="w-16 h-16 rounded-xl bg-brand-plum/10 border border-brand-plum/20 flex items-center justify-center flex-shrink-0">
+              <span className="font-display font-extrabold text-lg text-brand-plum">
+                {project.title
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join('')
+                  .toUpperCase()}
+              </span>
+            </div>
+          )}
 
-        <div className="mb-2">
-          <span className="inline-block px-2.5 py-0.5 rounded-md bg-brand-plum/10 text-brand-plum text-xs font-semibold">
-            {project.category}
-          </span>
+          <div className="min-w-0">
+            <span className="inline-block px-2.5 py-0.5 rounded-md bg-brand-plum/10 text-brand-plum text-[11px] font-semibold mb-1">
+              {project.category}
+            </span>
+            <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
+              {project.title}
+            </h3>
+          </div>
         </div>
 
-        <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
-          {project.title}
-        </h3>
-
-        <div className="mt-2 flex items-center gap-2 text-xs text-slate-600">
+        <div className="flex items-center gap-2 text-xs text-slate-600">
           <UserCheck className="w-3.5 h-3.5 text-brand-plum flex-shrink-0" />
           <span>
             Supervisor: <strong className="text-slate-900">{project.supervisor}</strong>

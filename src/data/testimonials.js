@@ -25,7 +25,7 @@ export const testimonialsData = [
   },
   {
     id: 4,
-    quote: "NymCard is proud to support JTECH’26. The financial technology innovations and AI-driven apps we judged at JTECH rival solutions emerging from Silicon Valley accelerators.",
+    quote: "NymCard is proud to support JTECH. The financial technology innovations and AI-driven apps we judged at JTECH rival solutions emerging from Silicon Valley accelerators.",
     name: "Amina Farooq",
     designation: "Head of Product Partnerships",
     organization: "NymCard Banking-as-a-Service",

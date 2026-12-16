@@ -5,17 +5,17 @@ import { ArrowRight } from 'lucide-react';
 const exploreCards = [
   {
     title: 'Our Team',
-    description: 'Meet the student executive leadership organizing JTECH’26.',
+    description: 'Meet the student executive leadership organizing JTECH 2027.',
     to: '/team',
   },
   {
     title: 'Sponsors & Partners',
-    description: 'View previous JTECH 2026 sponsors, partnership tiers, and the official Proposal PDF.',
+    description: 'View 2026 sponsors and submit a sponsor or partner inquiry with the official proposal.',
     to: '/sponsors',
   },
   {
     title: 'Gallery',
-    description: 'Browse JTECH’26 kickoff moments, distinguished guests, and industry booths.',
+    description: 'Browse JTECH 2026 kickoff moments, distinguished guests, and industry booths.',
     to: '/gallery',
   },
   {
@@ -36,7 +36,7 @@ export default function ExploreSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900">
-            Explore JTECH’26
+            Explore JTECH 2027
           </h2>
           <p className="mt-2 text-sm sm:text-base text-slate-600">
             Navigate directly to any section of the showcase.
