@@ -11,6 +11,7 @@ import Projects from './components/Projects';
 import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import StarfieldBackground from './components/StarfieldBackground';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -33,12 +34,14 @@ export default function App() {
   const [sponsorModalOpen, setSponsorModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 relative selection:bg-brand-amber selection:text-white flex flex-col">
+    <div className="min-h-screen bg-transparent text-slate-100 relative selection:bg-brand-amber selection:text-slate-950 flex flex-col">
       <ScrollManager />
+
+      <StarfieldBackground />
 
       <Header onOpenSponsorModal={() => setSponsorModalOpen(true)} />
 
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Routes>
           <Route
             path="/"
@@ -50,10 +53,7 @@ export default function App() {
             }
           />
           <Route path="/team" element={<Team />} />
-          <Route
-            path="/sponsors"
-            element={<Sponsors onOpenSponsorModal={() => setSponsorModalOpen(true)} />}
-          />
+          <Route path="/sponsors" element={<Sponsors />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/testimonials" element={<Testimonials />} />

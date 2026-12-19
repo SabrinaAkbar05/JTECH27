@@ -137,19 +137,19 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
   if (isSubmitted) {
     return (
       <div className="text-center py-6 px-3">
-        <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+        <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center mx-auto mb-4">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="font-display font-bold text-xl text-slate-900">
+        <h3 className="font-display font-bold text-xl text-white">
           Inquiry Prepared
         </h3>
-        <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
-          Thank you, <strong>{formData.contactPerson}</strong> ({formData.organizationName}). Your sponsor / partner inquiry for <strong>{formData.tier}</strong> has been prepared for the Department of Computer Science and Software Engineering.
+        <p className="mt-2 text-sm text-slate-300 max-w-md mx-auto">
+          Thank you, <strong className="text-white">{formData.contactPerson}</strong> ({formData.organizationName}). Your sponsor / partner inquiry for <strong className="text-brand-amber">{formData.tier}</strong> has been prepared for the Department of Computer Science and Software Engineering.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <a
             href={buildMailtoHref()}
-            className="px-4 py-2.5 rounded-xl bg-brand-plum hover:bg-brand-plum-dark text-white text-xs font-semibold inline-flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl bg-brand-amber hover:bg-brand-amber-hover text-slate-950 text-xs font-bold inline-flex items-center gap-2"
           >
             <Mail className="w-4 h-4" />
             <span>Email {eventData.contact.email}</span>
@@ -157,7 +157,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
           <button
             type="button"
             onClick={handleReset}
-            className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 cursor-pointer"
           >
             {showCloseButton ? 'Close' : 'Submit Another Inquiry'}
           </button>
@@ -169,16 +169,16 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
   return (
     <div>
       {/* Attached Sponsorship & Partnership Proposal PDF */}
-      <div className="mb-5 p-3.5 rounded-xl bg-[#fdf8fb] border border-brand-plum/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="mb-5 p-3.5 rounded-xl bg-white/[0.06] border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-brand-plum text-white flex items-center justify-center flex-shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-brand-amber text-slate-950 flex items-center justify-center flex-shrink-0">
             <FileText className="w-4 h-4" />
           </div>
           <div>
-            <p className="text-xs font-semibold text-slate-900">
+            <p className="text-xs font-semibold text-white">
               Attached: JTECH 2027 Sponsorship &amp; Partnership Proposal (PDF)
             </p>
-            <p className="text-[11px] text-slate-600">
+            <p className="text-[11px] text-slate-300">
               Official proposal for both sponsors and partners
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
             href={sponsorshipProposalPdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-medium inline-flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-medium inline-flex items-center gap-1"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>View Proposal</span>
@@ -196,7 +196,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
           <a
             href={sponsorshipProposalPdfUrl}
             download="JTECH2027-Sponsorship-Partnership-Proposal.pdf"
-            className="px-3 py-1.5 rounded-lg bg-brand-plum hover:bg-brand-plum-dark text-white text-xs font-semibold inline-flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-brand-amber hover:bg-brand-amber-hover text-slate-950 text-xs font-bold inline-flex items-center gap-1"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download</span>
@@ -205,7 +205,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
       </div>
 
       {submitError && (
-        <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2 text-xs text-red-700">
+        <div className="mb-4 p-3 rounded-xl bg-red-500/15 border border-red-400/40 flex items-center gap-2 text-xs text-red-200">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{submitError}</span>
         </div>
@@ -214,7 +214,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="org-name" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="org-name" className="block text-xs font-semibold text-slate-200 mb-1">
               Organization Name *
             </label>
             <input
@@ -224,21 +224,21 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
               value={formData.organizationName}
               onChange={handleChange}
               placeholder="Organization name"
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.07] text-white placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
                 errors.organizationName
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-slate-300 focus:border-brand-plum'
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-white/15 focus:border-brand-amber'
               }`}
             />
             {errors.organizationName && (
-              <span className="text-[11px] text-red-600 mt-1 block">
+              <span className="text-[11px] text-red-300 mt-1 block">
                 {errors.organizationName}
               </span>
             )}
           </div>
 
           <div>
-            <label htmlFor="contact-person" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="contact-person" className="block text-xs font-semibold text-slate-200 mb-1">
               Contact Person *
             </label>
             <input
@@ -248,14 +248,14 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
               value={formData.contactPerson}
               onChange={handleChange}
               placeholder="Full name"
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.07] text-white placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
                 errors.contactPerson
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-slate-300 focus:border-brand-plum'
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-white/15 focus:border-brand-amber'
               }`}
             />
             {errors.contactPerson && (
-              <span className="text-[11px] text-red-600 mt-1 block">
+              <span className="text-[11px] text-red-300 mt-1 block">
                 {errors.contactPerson}
               </span>
             )}
@@ -264,7 +264,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="sponsor-email" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="sponsor-email" className="block text-xs font-semibold text-slate-200 mb-1">
               Official Email *
             </label>
             <input
@@ -274,21 +274,21 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
               value={formData.email}
               onChange={handleChange}
               placeholder="name@organization.com"
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.07] text-white placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
                 errors.email
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-slate-300 focus:border-brand-plum'
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-white/15 focus:border-brand-amber'
               }`}
             />
             {errors.email && (
-              <span className="text-[11px] text-red-600 mt-1 block">
+              <span className="text-[11px] text-red-300 mt-1 block">
                 {errors.email}
               </span>
             )}
           </div>
 
           <div>
-            <label htmlFor="sponsor-phone" className="block text-xs font-semibold text-slate-700 mb-1">
+            <label htmlFor="sponsor-phone" className="block text-xs font-semibold text-slate-200 mb-1">
               Phone / WhatsApp *
             </label>
             <input
@@ -298,14 +298,14 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
               value={formData.phone}
               onChange={handleChange}
               placeholder="+92 3XX XXXXXXX"
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.07] text-white placeholder-slate-400 text-sm border focus:outline-none transition-colors ${
                 errors.phone
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-slate-300 focus:border-brand-plum'
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-white/15 focus:border-brand-amber'
               }`}
             />
             {errors.phone && (
-              <span className="text-[11px] text-red-600 mt-1 block">
+              <span className="text-[11px] text-red-300 mt-1 block">
                 {errors.phone}
               </span>
             )}
@@ -313,7 +313,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
         </div>
 
         <div>
-          <label htmlFor="sponsor-tier" className="block text-xs font-semibold text-slate-700 mb-1">
+          <label htmlFor="sponsor-tier" className="block text-xs font-semibold text-slate-200 mb-1">
             Sponsorship / Partnership Option *
           </label>
           <select
@@ -321,10 +321,10 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
             name="tier"
             value={formData.tier}
             onChange={handleChange}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm border border-slate-300 focus:outline-none focus:border-brand-plum"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#1a0a29] text-white text-sm border border-white/15 focus:outline-none focus:border-brand-amber"
           >
             {TIER_OPTIONS.map((option) => (
-              <option key={option} value={option}>
+              <option key={option} value={option} className="bg-[#1a0a29] text-white">
                 {option}
               </option>
             ))}
@@ -332,7 +332,7 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
         </div>
 
         <div>
-          <label htmlFor="sponsor-message" className="block text-xs font-semibold text-slate-700 mb-1">
+          <label htmlFor="sponsor-message" className="block text-xs font-semibold text-slate-200 mb-1">
             Sponsorship / Partnership Details *
           </label>
           <textarea
@@ -342,32 +342,32 @@ export default function PartnerInquiryForm({ onClose, showCloseButton = false })
             value={formData.message}
             onChange={handleChange}
             placeholder="Share how your organization would like to sponsor or partner with JTECH 2027..."
-            className={`w-full px-3.5 py-2.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm border focus:outline-none transition-colors resize-none ${
+            className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.07] text-white placeholder-slate-400 text-sm border focus:outline-none transition-colors resize-none ${
               errors.message
-                ? 'border-red-500 focus:border-red-500'
-                : 'border-slate-300 focus:border-brand-plum'
+                ? 'border-red-400 focus:border-red-400'
+                : 'border-white/15 focus:border-brand-amber'
             }`}
           />
           {errors.message && (
-            <span className="text-[11px] text-red-600 mt-1 block">
+            <span className="text-[11px] text-red-300 mt-1 block">
               {errors.message}
             </span>
           )}
         </div>
 
-        <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <div className="text-xs text-slate-300 bg-white/[0.05] p-3 rounded-xl border border-white/10">
           <p>
-            <strong>Organizing Committee:</strong> {eventData.contact.email} · {eventData.contact.phone}
+            <strong className="text-white">Organizing Committee:</strong> {eventData.contact.email} · {eventData.contact.phone}
           </p>
           <p className="mt-0.5">
-            <strong>Contact Person:</strong> {eventData.contact.coordinatorName} ({eventData.contact.coordinatorPhone})
+            <strong className="text-white">Contact Person:</strong> {eventData.contact.coordinatorName} ({eventData.contact.coordinatorPhone})
           </p>
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-brand-plum hover:bg-brand-plum-dark transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+          className="w-full py-3 rounded-xl font-bold text-sm text-slate-950 bg-brand-amber hover:bg-brand-amber-hover transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
         >
           <span>{isSubmitting ? 'Submitting...' : 'Submit Sponsor / Partner Inquiry'}</span>
           <Send className="w-4 h-4" />

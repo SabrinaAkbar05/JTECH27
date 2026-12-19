@@ -7,15 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
+        cosmos: {
+          950: '#090211',
+          900: '#10041c',
+          850: '#170826',
+          800: '#210c34',
+        },
         brand: {
           plum: '#5b1846',
-          'plum-dark': '#431033',
-          'plum-light': '#7a235f',
-          navy: '#1e2547',
-          amber: '#d97706',
-          'amber-hover': '#b45309',
-          gold: '#f59e0b',
-          teal: '#0e7490',
+          'plum-dark': '#3e0e30',
+          magenta: '#c026d3',
+          amber: '#fca311',
+          'amber-hover': '#e5920a',
+          teal: '#22d3ee',
         }
       },
       fontFamily: {

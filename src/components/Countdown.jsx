@@ -25,28 +25,35 @@ export default function Countdown({ targetDate }) {
   }, [calculateTimeLeft]);
 
   const units = [
-    { label: 'Days', value: String(timeLeft.days).padStart(2, '0') },
-    { label: 'Hours', value: String(timeLeft.hours).padStart(2, '0') },
-    { label: 'Minutes', value: String(timeLeft.minutes).padStart(2, '0') },
-    { label: 'Seconds', value: String(timeLeft.seconds).padStart(2, '0') },
+    { label: 'DAYS', value: String(timeLeft.days).padStart(2, '0') },
+    { label: 'HOURS', value: String(timeLeft.hours).padStart(2, '0') },
+    { label: 'MINS', value: String(timeLeft.minutes).padStart(2, '0') },
+    { label: 'SECS', value: String(timeLeft.seconds).padStart(2, '0') },
   ];
 
   return (
-    <div className="w-full max-w-xl mx-auto my-6 sm:my-7">
-      <div className="grid grid-cols-4 gap-2.5 sm:gap-4">
-        {units.map((unit) => (
-          <div
-            key={unit.label}
-            className="card-surface rounded-xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center"
-          >
-            <span className="font-display font-extrabold text-2xl sm:text-4xl text-brand-plum tabular-nums">
-              {unit.value}
-            </span>
-            <span className="mt-1 text-[11px] sm:text-xs font-medium uppercase tracking-wider text-slate-500">
-              {unit.label}
-            </span>
-          </div>
-        ))}
+    <div className="w-full max-w-lg mx-auto my-7">
+      <div className="rounded-2xl bg-[#220d2c]/70 border border-white/12 backdrop-blur-md px-5 sm:px-8 py-5 shadow-xl">
+        <div className="grid grid-cols-4 items-center gap-2 sm:gap-4">
+          {units.map((unit, idx) => (
+            <div key={unit.label} className="relative flex flex-col items-center justify-center">
+              <span className="font-display font-extrabold text-3xl sm:text-5xl text-white tabular-nums leading-none">
+                {unit.value}
+              </span>
+              <span className="mt-2 text-[10px] sm:text-xs font-semibold tracking-widest text-fuchsia-300/80">
+                {unit.label}
+              </span>
+              {idx < units.length - 1 && (
+                <span
+                  className="hidden sm:block absolute -right-2.5 top-2 font-display font-bold text-2xl text-fuchsia-400/70 select-none"
+                  aria-hidden="true"
+                >
+                  :
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

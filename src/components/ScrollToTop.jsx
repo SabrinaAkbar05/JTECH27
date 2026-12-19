@@ -21,7 +21,7 @@ export default function ScrollToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 z-40 p-3 rounded-full bg-brand-plum text-white border border-white/20 shadow-lg transition-all duration-200 hover:bg-brand-plum-dark ${
+      className={`fixed bottom-6 right-6 z-40 p-3 rounded-full bg-brand-amber text-slate-950 border border-white/20 shadow-lg transition-all duration-200 hover:bg-brand-amber-hover ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
       aria-label="Scroll back to top"

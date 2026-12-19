@@ -49,12 +49,12 @@ export default function Header({ onOpenSponsorModal }) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm py-2.5'
-            : 'bg-white/90 backdrop-blur-sm border-b border-slate-200/70 py-3'
+            ? 'bg-[#0b0314]/85 backdrop-blur-md border-b border-white/10 shadow-lg py-2.5'
+            : 'bg-transparent py-4'
         }`}
       >
         <div
-          className="absolute top-0 left-0 h-[2.5px] bg-brand-plum transition-all duration-150 ease-out z-50"
+          className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-brand-amber via-fuchsia-400 to-brand-teal transition-all duration-150 ease-out z-50"
           style={{ width: `${scrollProgress}%` }}
           aria-hidden="true"
         />
@@ -64,32 +64,30 @@ export default function Header({ onOpenSponsorModal }) {
             {/* Left Brand (No date in header) */}
             <Link
               to="/"
-              className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-plum rounded-lg p-0.5"
+              className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-amber rounded-full p-0.5"
               aria-label="JTECH 2027 Home"
             >
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center p-1 shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center p-1 shadow-md">
                 <img
                   src={juwSeal}
                   alt="Jinnah University for Women Seal"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-slate-200 flex items-center justify-center p-1 shadow-sm">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center p-1 shadow-md">
                 <img
                   src={jtechLogo}
                   alt="JTECH Official Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="hidden min-[420px]:block text-left pl-0.5">
-                <span className="block font-display text-sm sm:text-base font-bold tracking-tight text-brand-plum">
-                  JTECH 2027
-                </span>
-              </div>
+              <span className="hidden min-[460px]:block font-display text-sm sm:text-base font-bold tracking-tight text-white pl-1 group-hover:text-brand-amber transition-colors">
+                JTECH 2027
+              </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-full border border-slate-200">
+            {/* Desktop Pill Navigation matching sample */}
+            <nav className="hidden lg:flex items-center gap-1 bg-white/[0.07] backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/15 shadow-lg">
               {mainNavLinks.map((link) => {
                 if (link.href) {
                   return (
@@ -97,7 +95,7 @@ export default function Header({ onOpenSponsorModal }) {
                       key={link.name}
                       href={link.href}
                       onClick={scrollToContact}
-                      className="px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors text-slate-700 hover:text-brand-plum hover:bg-white"
+                      className="px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors text-slate-200 hover:text-white hover:bg-white/10"
                     >
                       {link.name}
                     </a>
@@ -111,8 +109,8 @@ export default function Header({ onOpenSponsorModal }) {
                     to={link.to}
                     className={`px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
                       isActive
-                        ? 'text-white bg-brand-plum shadow-sm'
-                        : 'text-slate-700 hover:text-brand-plum hover:bg-white'
+                        ? 'text-brand-amber bg-white/10 font-semibold'
+                        : 'text-slate-200 hover:text-white hover:bg-white/10'
                     }`}
                   >
                     {link.name}
@@ -121,12 +119,12 @@ export default function Header({ onOpenSponsorModal }) {
               })}
             </nav>
 
-            {/* Right Actions (No Register Now button) */}
+            {/* Right CTA Button (Amber matching sample, no Register Now) */}
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={onOpenSponsorModal}
-                className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-brand-plum hover:bg-brand-plum-dark rounded-lg shadow-sm transition-colors cursor-pointer"
+                className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 bg-brand-amber hover:bg-brand-amber-hover rounded-lg shadow-md transition-colors cursor-pointer"
               >
                 Become a Sponsor / Partner
               </button>
@@ -134,7 +132,7 @@ export default function Header({ onOpenSponsorModal }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-lg bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-plum"
+                className="lg:hidden p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 border border-white/15 focus:outline-none focus:ring-2 focus:ring-brand-amber"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -147,7 +145,7 @@ export default function Header({ onOpenSponsorModal }) {
 
       {/* Mobile Drawer Backdrop */}
       <div
-        className={`fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setMobileMenuOpen(false)}
@@ -156,23 +154,23 @@ export default function Header({ onOpenSponsorModal }) {
 
       {/* Mobile Slide-in Drawer */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 z-50 w-full max-w-xs bg-white border-l border-slate-200 p-6 flex flex-col justify-between transform transition-transform duration-200 ease-in-out lg:hidden shadow-xl ${
+        className={`fixed top-0 right-0 bottom-0 z-50 w-full max-w-xs bg-[#12051f] border-l border-white/15 p-6 flex flex-col justify-between transform transition-transform duration-200 ease-in-out lg:hidden shadow-2xl ${
           mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         aria-label="Mobile Navigation"
       >
         <div>
-          <div className="flex items-center justify-between pb-5 border-b border-slate-200">
+          <div className="flex items-center justify-between pb-5 border-b border-white/10">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-white border border-slate-200 p-1">
+              <div className="w-9 h-9 rounded-full bg-white p-1">
                 <img src={jtechLogo} alt="JTECH Logo" className="w-full h-full object-contain" />
               </div>
-              <span className="font-display font-bold text-brand-plum text-base">JTECH 2027</span>
+              <span className="font-display font-bold text-white text-base">JTECH 2027</span>
             </div>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+              className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -187,7 +185,7 @@ export default function Header({ onOpenSponsorModal }) {
                     key={link.name}
                     href={link.href}
                     onClick={scrollToContact}
-                    className="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-plum hover:bg-slate-50 transition-colors"
+                    className="px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -202,8 +200,8 @@ export default function Header({ onOpenSponsorModal }) {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-brand-plum/10 text-brand-plum font-semibold border-l-4 border-brand-plum'
-                      : 'text-slate-700 hover:text-brand-plum hover:bg-slate-50'
+                      ? 'bg-white/10 text-brand-amber font-semibold border-l-4 border-brand-amber'
+                      : 'text-slate-200 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <span>{link.name}</span>
@@ -213,14 +211,14 @@ export default function Header({ onOpenSponsorModal }) {
           </nav>
         </div>
 
-        <div className="pt-5 border-t border-slate-200">
+        <div className="pt-5 border-t border-white/10">
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenSponsorModal();
             }}
-            className="w-full py-2.5 flex items-center justify-center bg-brand-plum hover:bg-brand-plum-dark text-white font-semibold rounded-lg text-sm cursor-pointer"
+            className="w-full py-2.5 flex items-center justify-center bg-brand-amber hover:bg-brand-amber-hover text-slate-950 font-bold rounded-lg text-sm cursor-pointer"
           >
             Become a Sponsor / Partner
           </button>
