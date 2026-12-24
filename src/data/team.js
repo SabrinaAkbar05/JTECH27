@@ -53,14 +53,6 @@ export const teamData = {
   ],
   leads: [
     {
-      id: "lead-1",
-      name: "Qudsia Javed",
-      role: "Head — Content Management Team",
-      category: "Team Leads",
-      description: "Leads content strategy, event copywriting, and official documentation across JTECH 2027.",
-      image: "/LEADS/Qudsia%20Javed%20(Head-Content%20Management%20Team)%20.jpeg"
-    },
-    {
       id: "lead-2",
       name: "Alishba Nazeer",
       role: "Co-Head — Content Management Team",
@@ -83,14 +75,6 @@ export const teamData = {
       category: "Team Leads",
       description: "Coordinates on-ground operations, activity timelines, and cross-team event logistics.",
       image: "/LEADS/Mahanoor%20Malik%20_%20Co-%20Head%20_%20Event%20management%20team.jpg"
-    },
-    {
-      id: "lead-5",
-      name: "Faraniya Aijaz",
-      role: "Head — Judges Management Team",
-      category: "Team Leads",
-      description: "Manages jury invitations, evaluation rubrics, and project judging schedules.",
-      image: "/LEADS/Faraniya-Aijaz%20_%20Head%20-%20judges-management-team.jpg"
     },
     {
       id: "lead-6",
@@ -123,14 +107,6 @@ export const teamData = {
       category: "Team Leads",
       description: "Oversees catering planning, refreshment distribution, and hospitality arrangements.",
       image: "/LEADS/Javeriya%20Khan%20_%20Head%20-%20Food%20management%20team_.png"
-    },
-    {
-      id: "lead-10",
-      name: "Maryam Haider",
-      role: "Co-Head — Food Management Team",
-      category: "Team Leads",
-      description: "Coordinates meal logistics and refreshment counters for guests and participants.",
-      image: "/LEADS/MARYAM%20HAIDER_CO%20HEAD%20FOOD%20MANAGEMENT_.jpg"
     },
     {
       id: "lead-11",
