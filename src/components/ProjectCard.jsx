@@ -35,9 +35,6 @@ export default function ProjectCard({ project }) {
           )}
 
           <div className="min-w-0">
-            <span className="inline-block px-2.5 py-0.5 rounded-md bg-white/[0.08] border border-white/15 text-brand-teal text-[11px] font-semibold mb-1">
-              {project.category}
-            </span>
             <h3 className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
               {project.title}
             </h3>

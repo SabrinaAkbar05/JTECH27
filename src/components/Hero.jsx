@@ -15,8 +15,8 @@ const previousHighlightSlides = [
   },
   {
     src: '/jtech2026/DSC04830.JPG',
-    alt: 'Distinguished guest speaker addressing attendees at Jinnah University for Women',
-    caption: 'Distinguished Guest Address — JTECH 2026',
+    alt: 'Sir Wajeehuddin Ahmed, Chancellor of Jinnah University for Women, addressing attendees',
+    caption: 'Sir Wajeehuddin Ahmed — Chancellor, Jinnah University for Women',
   },
   {
     src: '/jtech2026/IMG_0697_thumb.jpg',

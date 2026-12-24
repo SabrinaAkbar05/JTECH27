@@ -1,16 +1,10 @@
 import React, { useState } from 'react';
-import { galleryImages, galleryCategories } from '../data/gallery';
+import { galleryImages } from '../data/gallery';
 import Lightbox from './Lightbox';
 
 export default function Gallery() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-
-  const filteredImages =
-    selectedCategory === 'All'
-      ? galleryImages
-      : galleryImages.filter((img) => img.category === selectedCategory);
 
   const openLightbox = (index) => {
     setLightboxIndex(index);
@@ -18,11 +12,11 @@ export default function Gallery() {
   };
 
   const handleNext = () => {
-    setLightboxIndex((prev) => (prev + 1) % filteredImages.length);
+    setLightboxIndex((prev) => (prev + 1) % galleryImages.length);
   };
 
   const handlePrev = () => {
-    setLightboxIndex((prev) => (prev - 1 + filteredImages.length) % filteredImages.length);
+    setLightboxIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
   };
 
   return (
@@ -37,34 +31,13 @@ export default function Gallery() {
             Featured Moments
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Selected photographs from the JTECH 2026 kickoff moment, distinguished guests, and industry booths.
+            Highlights from JTECH 2026 at Jinnah University for Women.
           </p>
-
-          {/* Filter Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-7">
-            {galleryCategories.map((category) => {
-              const isActive = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-brand-amber text-slate-950 shadow-sm'
-                      : 'bg-white/[0.07] text-slate-200 hover:text-white border border-white/15'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
-        {/* Clean Masonry Photo Showcase preserving natural aspect ratios */}
+        {/* Simple Masonry Photo Grid (no category filters or tags) */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-          {filteredImages.map((item, idx) => (
+          {galleryImages.map((item, idx) => (
             <button
               key={item.id}
               type="button"
@@ -81,10 +54,7 @@ export default function Gallery() {
               </div>
 
               <div className="p-4 sm:p-5">
-                <span className="text-xs font-semibold text-brand-amber">
-                  {item.category}
-                </span>
-                <h3 className="font-display font-bold text-base text-white mt-1">
+                <h3 className="font-display font-bold text-base text-white">
                   {item.title}
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -99,7 +69,7 @@ export default function Gallery() {
       {/* Responsive Full-Screen Lightbox */}
       <Lightbox
         isOpen={lightboxOpen}
-        images={filteredImages}
+        images={galleryImages}
         currentIndex={lightboxIndex}
         onClose={() => setLightboxOpen(false)}
         onNext={handleNext}

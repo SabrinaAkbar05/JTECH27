@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import ExploreSection from './components/ExploreSection';
 import Team from './components/Team';
 import Sponsors from './components/Sponsors';
 import SponsorshipModal from './components/SponsorshipModal';
@@ -45,12 +44,7 @@ export default function App() {
         <Routes>
           <Route
             path="/"
-            element={
-              <>
-                <Hero onOpenSponsorModal={() => setSponsorModalOpen(true)} />
-                <ExploreSection />
-              </>
-            }
+            element={<Hero onOpenSponsorModal={() => setSponsorModalOpen(true)} />}
           />
           <Route path="/team" element={<Team />} />
           <Route path="/sponsors" element={<Sponsors />} />

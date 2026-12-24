@@ -1,15 +1,8 @@
-import React, { useState } from 'react';
-import { projectsData, projectTechFilters } from '../data/projects';
+import React from 'react';
+import { projectsData } from '../data/projects';
 import ProjectCard from './ProjectCard';
 
 export default function Projects() {
-  const [selectedFilter, setSelectedFilter] = useState(projectTechFilters[0]);
-
-  const filteredProjects =
-    selectedFilter === projectTechFilters[0]
-      ? projectsData
-      : projectsData.filter((p) => p.category === selectedFilter);
-
   return (
     <section id="projects" className="pt-28 sm:pt-32 pb-20 sm:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,32 +17,11 @@ export default function Projects() {
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
             Software and engineering prototypes developed by students of the Department of Computer Science and Software Engineering.
           </p>
-
-          {/* Filter Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-7">
-            {projectTechFilters.map((filter) => {
-              const isActive = selectedFilter === filter;
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => setSelectedFilter(filter)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-brand-amber text-slate-950 shadow-sm'
-                      : 'bg-white/[0.07] text-slate-200 hover:text-white border border-white/15'
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects Grid (no categorizations) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {filteredProjects.map((project) => (
+          {projectsData.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>

@@ -54,7 +54,7 @@ export default function Lightbox({ isOpen, images, currentIndex, onClose, onNext
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-xs sm:text-sm font-medium text-white/80">
-          {currentIndex + 1} / {images.length} · {currentItem.category}
+          {currentIndex + 1} / {images.length}
         </div>
         <button
           type="button"
