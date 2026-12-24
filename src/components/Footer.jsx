@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
-import { FacebookIcon, TwitterXIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
+import { FacebookIcon, InstagramIcon, LinkedInIcon } from './SocialIcons';
 import { eventData, mainNavLinks } from '../data/event';
 import juwSeal from '../assets/juw-seal.png';
 import jtechLogo from '../assets/jtech-logo.png';
@@ -118,21 +118,12 @@ export default function Footer({ onOpenSponsorModal }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-brand-amber flex items-center justify-center border border-white/15 transition-colors"
-                aria-label="Facebook"
+                aria-label="LinkedIn"
               >
-                <FacebookIcon className="w-4 h-4" />
+                <LinkedInIcon className="w-4 h-4" />
               </a>
               <a
                 href={eventData.socials[1].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-brand-teal flex items-center justify-center border border-white/15 transition-colors"
-                aria-label="X Twitter"
-              >
-                <TwitterXIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={eventData.socials[2].href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-fuchsia-400 flex items-center justify-center border border-white/15 transition-colors"
@@ -141,13 +132,13 @@ export default function Footer({ onOpenSponsorModal }) {
                 <InstagramIcon className="w-4 h-4" />
               </a>
               <a
-                href={eventData.socials[3].href}
+                href={eventData.socials[2].href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 hover:text-brand-amber flex items-center justify-center border border-white/15 transition-colors"
-                aria-label="LinkedIn"
+                aria-label="Facebook"
               >
-                <LinkedInIcon className="w-4 h-4" />
+                <FacebookIcon className="w-4 h-4" />
               </a>
             </div>
           </div>

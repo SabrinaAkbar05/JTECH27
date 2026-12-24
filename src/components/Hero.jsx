@@ -9,24 +9,24 @@ import juwSeal from '../assets/juw-seal.png';
 
 const previousHighlightSlides = [
   {
-    src: '/jtech2026/_DSC8322.JPG',
-    alt: 'External evaluator reviewing student project at JTECH 2026',
-    caption: 'Distinguished Guest & Project Evaluation — JTECH 2026',
+    src: '/jtech2026/DSC04792.JPG',
+    alt: 'Distinguished guests and department leadership at the JTECH 2026 main stage',
+    caption: 'Distinguished Guests & Faculty Leadership — JTECH 2026',
   },
   {
-    src: '/jtech2026/IMG_0697.jpg',
+    src: '/jtech2026/DSC04830.JPG',
+    alt: 'Distinguished guest speaker addressing attendees at Jinnah University for Women',
+    caption: 'Distinguished Guest Address — JTECH 2026',
+  },
+  {
+    src: '/jtech2026/IMG_0697_thumb.jpg',
     alt: 'JTECH 2026 Kickoff Celebration at Jinnah University for Women',
     caption: 'Inaugural Kickoff Celebration — JTECH 2026',
   },
   {
-    src: '/jtech2026/_DSC8256.JPG',
-    alt: 'Contour Software exhibition booth at JTECH 2026',
-    caption: 'Contour Software Exhibition Booth — JTECH 2026',
-  },
-  {
-    src: '/jtech2026/_DSC8261.JPG',
-    alt: 'KAISPE technology exhibition booth at JTECH 2026',
-    caption: 'KAISPE Exhibition Booth — JTECH 2026',
+    src: '/jtech2026/IMG_3551.JPG',
+    alt: 'KAISPE prize presentation at JTECH 2026',
+    caption: 'Industry Partner Award Ceremony — JTECH 2026',
   },
 ];
 

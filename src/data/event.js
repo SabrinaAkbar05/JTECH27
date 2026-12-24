@@ -17,10 +17,10 @@ export const eventData = {
   introDescription:
     "The flagship annual technology extravaganza organized by the Department of Computer Science and Software Engineering.",
 
-  // Event start date: January 15, 2027 09:00 AM PKT
-  targetDate: "2027-01-15T09:00:00+05:00",
-  displayDate: "JTECH 2027 | January 15,16 2027",
-  shortDate: "January 15,16 2027",
+  // Event start date: January 13, 2027 09:00 AM PKT
+  targetDate: "2027-01-13T09:00:00+05:00",
+  displayDate: "JTECH 2027 | January 13-14, 2027",
+  shortDate: "January 13-14, 2027",
   venue: "Jinnah University for Women, Karachi",
 
   // Optional Formspree endpoint (fallback opens direct email to csse@juw.edu.pk)
@@ -36,9 +36,8 @@ export const eventData = {
   },
 
   socials: [
-    { name: "Facebook", href: "https://facebook.com/juwofficial", icon: "Facebook" },
-    { name: "X (Twitter)", href: "https://twitter.com/juwofficial", icon: "Twitter" },
-    { name: "Instagram", href: "https://instagram.com/juwofficial", icon: "Instagram" },
-    { name: "LinkedIn", href: "https://linkedin.com/school/jinnah-university-for-women", icon: "Linkedin" }
+    { name: "LinkedIn", href: "https://www.linkedin.com/company/jtech-juw/", icon: "Linkedin" },
+    { name: "Instagram", href: "https://www.instagram.com/jtech_2027?gwpx=c3JtcHR6bDZ1aDFm", icon: "Instagram" },
+    { name: "Facebook", href: "https://www.facebook.com/share/1A37VDfnMa/", icon: "Facebook" }
   ]
 };

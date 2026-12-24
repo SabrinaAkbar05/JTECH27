@@ -1,6 +1,5 @@
 import React from 'react';
 import { testimonialsData } from '../data/testimonials';
-import Academia from './Academia';
 
 export default function Testimonials() {
   return (
@@ -55,8 +54,6 @@ export default function Testimonials() {
             </div>
           ))}
         </div>
-
-        <Academia />
       </div>
     </section>
   );
